@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Tracker</title>
+
+    <!-- PWA: collega il manifest (nome, icone, colori per Android/Chrome) -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Favicon: icona nel tab del browser (PC/desktop) -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="shortcut icon" href="icon-192.png">
+
+    <!-- Colore della barra di stato su Android -->
+    <meta name="theme-color" content="#e94560">
+
+    <!-- Supporto "Aggiungi alla schermata Home" su iOS/Safari -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AnimeTracker">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎌 Anime Tracker</h1>
+        <!-- Gruppo pulsanti a destra: esporta, importa, toggle lingua -->
+        <div class="header-destra">
+            <button id="btn-esporta" class="btn-icona" title="Esporta i tuoi dati">📤</button>
+            <!-- Il label attiva il file input nascosto: funziona su mobile e PC -->
+            <label for="import-input" class="btn-icona" title="Importa dati">📥</label>
+            <input type="file" id="import-input" accept=".json" style="display:none">
+            <!-- Toggle lingua: aggiunge/rimuove la classe "lingua-en" sul body -->
+            <button id="toggle-lingua" class="toggle-lingua" title="Cambia lingua titoli">
+                <span class="lingua-label orig">JP</span>
+                <span class="lingua-label en">EN</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- RICERCA ESTERNA (API Jikan) -->
+    <div class="search-container">
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Cerca un anime da aggiungere..." autocomplete="off">
+            <button id="search-btn">🔍 Cerca</button>
+        </div>
+        <div id="search-results" class="search-results nascosto"></div>
+    </div>
+
+    <!-- NAVIGAZIONE TAB -->
+    <nav class="tabs">
+        <button class="tab active" data-tab="in-corso">▶ In corso</button>
+        <button class="tab" data-tab="da-vedere">📋 Da vedere</button>
+        <button class="tab" data-tab="completati">✅ Completati</button>
+    </nav>
+
+    <!-- BARRA FILTRI (ricerca nei salvati + chip generi) -->
+    <div class="filtri-container">
+        <input type="text" id="filtro-testo" placeholder="🔎 Cerca nei tuoi anime...">
+        <div id="filtro-generi" class="generi-chips"></div>
+    </div>
+
+    <!-- LISTE -->
+    <main>
+        <section id="in-corso" class="tab-content active">
+            <div class="anime-grid"></div>
+        </section>
+        <section id="da-vedere" class="tab-content">
+            <div class="anime-grid"></div>
+        </section>
+        <section id="completati" class="tab-content">
+            <div class="anime-grid"></div>
+        </section>
+    </main>
+
+    <!-- MODAL: AGGIUNTA / SPOSTAMENTO lista -->
+    <div id="modal-overlay" class="modal-overlay nascosto">
+        <div class="modal">
+            <button id="modal-chiudi" class="modal-chiudi">✕</button>
+            <div class="modal-preview">
+                <img id="modal-img" src="" alt="">
+                <div class="modal-preview-info">
+                    <h3 id="modal-titolo"></h3>
+                    <p id="modal-episodi"></p>
+                </div>
+            </div>
+            <p class="modal-domanda">Dove vuoi aggiungere questo anime?</p>
+            <div class="modal-opzioni">
+                <button class="modal-btn" data-lista="in-corso">▶ In corso</button>
+                <button class="modal-btn" data-lista="da-vedere">📋 Da vedere</button>
+                <button class="modal-btn" data-lista="completato">✅ Completato</button>
+                <button class="modal-btn" data-lista="droppato">❌ Droppato</button>
+                <button class="modal-btn" data-lista="in-attesa">⏸ In attesa</button>
+            </div>
+            <div id="modal-priorita" class="nascosto">
+                <p class="modal-domanda">Che priorità ha?</p>
+                <div class="modal-opzioni">
+                    <button class="priorita-btn" data-priorita="alta">⭐ Alta</button>
+                    <button class="priorita-btn" data-priorita="media">★ Media</button>
+                    <button class="priorita-btn" data-priorita="bassa">☆ Bassa</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DETTAGLIO ANIME (apre cliccando sulla copertina) -->
+    <div id="modal-dettaglio" class="modal-overlay nascosto">
+        <div class="modal modal-grande">
+            <button id="dettaglio-chiudi" class="modal-chiudi">✕</button>
+
+            <div class="dettaglio-header">
+                <img id="dettaglio-img" src="" alt="">
+                <div class="dettaglio-meta">
+                    <!-- Entrambi i titoli: CSS ne mostra solo uno in base alla lingua -->
+                    <h2 class="titolo-orig" id="dettaglio-titolo-orig"></h2>
+                    <h2 class="titolo-en"   id="dettaglio-titolo-en"></h2>
+                    <div class="dettaglio-stats">
+                        <span id="dettaglio-score"></span>
+                        <span id="dettaglio-anno"></span>
+                        <span id="dettaglio-stato-anime"></span>
+                    </div>
+                    <div id="dettaglio-generi-lista" class="dettaglio-generi"></div>
+                </div>
+            </div>
+
+            <p id="dettaglio-trama" class="dettaglio-trama"></p>
+
+            <!-- Sezione episodio: visibile solo per anime "in corso" -->
+            <div id="dettaglio-ep-section" class="nascosto">
+                <p class="modal-domanda">Vai all'episodio:</p>
+                <div class="dettaglio-ep-row">
+                    <button id="dettaglio-ep-meno" class="ep-btn">−</button>
+                    <input type="number" id="dettaglio-ep-input" min="0" class="dettaglio-ep-input">
+                    <span id="dettaglio-ep-totale" class="ep-totale"></span>
+                    <button id="dettaglio-ep-piu" class="ep-btn">+</button>
+                    <button id="dettaglio-ep-salva" class="btn-salva-ep">Salva</button>
+                </div>
+            </div>
+
+            <div class="dettaglio-footer">
+                <button id="dettaglio-sposta" class="btn-sposta-dettaglio">✏️ Sposta lista</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST: notifica temporanea in basso -->
+    <div id="toast" class="toast nascosto"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
