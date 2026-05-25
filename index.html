@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Anime Tracker</title>
 
     <!-- PWA: collega il manifest (nome, icone, colori per Android/Chrome) -->
@@ -26,20 +26,35 @@
 <body>
 
     <header>
+        <button id="btn-menu" class="btn-hamburger" title="Apri menu">☰</button>
         <h1>🎌 Anime Tracker</h1>
-        <!-- Gruppo pulsanti a destra: esporta, importa, toggle lingua -->
-        <div class="header-destra">
-            <button id="btn-esporta" class="btn-icona" title="Esporta i tuoi dati">📤</button>
-            <!-- Il label attiva il file input nascosto: funziona su mobile e PC -->
-            <label for="import-input" class="btn-icona" title="Importa dati">📥</label>
-            <input type="file" id="import-input" accept=".json" style="display:none">
-            <!-- Toggle lingua: aggiunge/rimuove la classe "lingua-en" sul body -->
-            <button id="toggle-lingua" class="toggle-lingua" title="Cambia lingua titoli">
+    </header>
+
+    <!-- OVERLAY: chiude la sidebar cliccando fuori -->
+    <div id="sidebar-overlay" class="sidebar-overlay nascosto"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-titolo">Menu</span>
+            <button id="btn-chiudi-sidebar" class="btn-chiudi-sidebar">✕</button>
+        </div>
+
+        <div class="sidebar-sezione">
+            <p class="sidebar-label">Lingua titoli</p>
+            <button id="toggle-lingua" class="toggle-lingua">
                 <span class="lingua-label orig">JP</span>
                 <span class="lingua-label en">EN</span>
             </button>
         </div>
-    </header>
+
+        <div class="sidebar-sezione">
+            <p class="sidebar-label">Dati</p>
+            <button id="btn-esporta" class="sidebar-btn">📤 Esporta dati</button>
+            <label for="import-input" class="sidebar-btn">📥 Importa dati</label>
+            <input type="file" id="import-input" accept=".json" style="display:none">
+        </div>
+    </aside>
 
     <!-- RICERCA ESTERNA (API Jikan) -->
     <div class="search-container">

@@ -37,6 +37,26 @@ let risultatiCache = {};
 
 
 // =============================================
+// SIDEBAR
+// =============================================
+const sidebar        = document.getElementById('sidebar');
+const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+function apriSidebar() {
+    sidebar.classList.add('aperta');
+    sidebarOverlay.classList.remove('nascosto');
+}
+function chiudiSidebar() {
+    sidebar.classList.remove('aperta');
+    sidebarOverlay.classList.add('nascosto');
+}
+
+document.getElementById('btn-menu').addEventListener('click', apriSidebar);
+document.getElementById('btn-chiudi-sidebar').addEventListener('click', chiudiSidebar);
+sidebarOverlay.addEventListener('click', chiudiSidebar);
+
+
+// =============================================
 // TOGGLE LINGUA
 // =============================================
 document.getElementById('toggle-lingua').addEventListener('click', function() {
@@ -627,6 +647,131 @@ document.getElementById('dettaglio-sposta').addEventListener('click', function()
     if (!animeDettaglio) return;
     chiudiDettaglio();
     apriModal(animeDettaglio);
+});
+
+
+// =============================================
+// ESPORTA DATI
+// Strategia a 3 livelli:
+//   1. showSaveFilePicker  → PC Chrome/Edge (dialogo "Salva come" nativo)
+//   2. navigator.share     → Mobile Android/iOS (pannello condivisione)
+//   3. Blob URL download   → fallback universale
+// =============================================
+async function esportaDati() {
+    const dati = leggiDati();
+
+    const totale = dati['in-corso'].length + dati['da-vedere'].length + dati['completati'].length;
+    if (totale === 0) {
+        mostraToast('⚠️ Non hai ancora anime salvati!');
+        return;
+    }
+
+    const json     = JSON.stringify(dati, null, 2);
+    const oggi     = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+    const nomeFile = `anime-tracker-${oggi}.json`;
+    const blob     = new Blob([json], { type: 'application/json' });
+
+    // ── LIVELLO 1: File System Access API (PC Chrome 86+, Edge 86+) ───
+    // Apre un dialogo "Salva con nome" nativo. Funziona su HTTPS e localhost.
+    if (window.showSaveFilePicker) {
+        try {
+            const handle = await window.showSaveFilePicker({
+                suggestedName: nomeFile,
+                types: [{ description: 'JSON Backup', accept: { 'application/json': ['.json'] } }]
+            });
+            const writable = await handle.createWritable();
+            await writable.write(blob);
+            await writable.close();
+            mostraToast(`📦 Esportati ${totale} anime!`);
+            return;
+        } catch (err) {
+            if (err.name === 'AbortError') return; // utente ha chiuso il dialogo
+            // Altro errore (es. permessi): scende al livello successivo
+        }
+    }
+
+    // ── LIVELLO 2: Web Share API con file (Android Chrome, iOS Safari 15+) ──
+    if (navigator.canShare) {
+        const file = new File([blob], nomeFile, { type: 'application/json' });
+        if (navigator.canShare({ files: [file] })) {
+            try {
+                await navigator.share({ files: [file], title: 'Anime Tracker Backup' });
+                mostraToast(`📦 Esportati ${totale} anime!`);
+                return;
+            } catch (err) {
+                if (err.name === 'AbortError') return; // utente ha chiuso il pannello
+                // Altro errore: scende al fallback
+            }
+        }
+    }
+
+    // ── LIVELLO 3: download diretto via Blob URL (Firefox, browser vecchi) ──
+    const url = URL.createObjectURL(blob);
+    const a   = document.createElement('a');
+    a.href          = url;
+    a.download      = nomeFile;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+    mostraToast(`📦 Esportati ${totale} anime!`);
+}
+
+// =============================================
+// IMPORTA DATI
+// Legge un file .json esportato in precedenza,
+// chiede conferma, poi sostituisce i dati locali.
+// =============================================
+function importaDati(file) {
+    if (!file) return;
+
+    // FileReader è l'API del browser per leggere file locali
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        try {
+            // Parsing: dal testo JSON ricreiamo l'oggetto JavaScript
+            const dati = JSON.parse(e.target.result);
+
+            // Validazione minima: il file deve avere le tre liste attese
+            if (!Array.isArray(dati['in-corso']) ||
+                !Array.isArray(dati['da-vedere']) ||
+                !Array.isArray(dati['completati'])) {
+                mostraToast('❌ File non valido: struttura non riconosciuta.');
+                return;
+            }
+
+            const totale = dati['in-corso'].length + dati['da-vedere'].length + dati['completati'].length;
+
+            // Chiediamo conferma prima di sovrascrivere i dati esistenti
+            const ok = confirm(
+                `Trovati ${totale} anime nel file.\n\n` +
+                `⚠️ I dati attuali su questo dispositivo verranno sostituiti.\n\n` +
+                `Vuoi procedere?`
+            );
+            if (!ok) return;
+
+            scriviDati(dati);
+            renderizzaTutte();
+            mostraToast(`✅ Importati ${totale} anime!`);
+
+        } catch {
+            mostraToast('❌ Errore: file non leggibile o corrotto.');
+        }
+    };
+
+    // Leggiamo il file come testo (è un JSON, quindi è puro testo)
+    reader.readAsText(file);
+}
+
+// Event listener per il pulsante Esporta
+document.getElementById('btn-esporta').addEventListener('click', esportaDati);
+
+// Event listener per il file input (si attiva quando l'utente sceglie un file)
+document.getElementById('import-input').addEventListener('change', function(e) {
+    importaDati(e.target.files[0]);
+    // Reset del valore: permette di importare lo stesso file due volte di fila
+    this.value = '';
 });
 
 
