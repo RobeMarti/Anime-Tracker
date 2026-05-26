@@ -14,7 +14,7 @@
 // (o con connessione lenta) una volta installata.
 // =============================================
 
-const CACHE_NAME = 'anime-tracker-v3';
+const CACHE_NAME = 'anime-tracker-v7';
 
 // File dell'app da mettere in cache al primo avvio
 const FILE_DA_CACHARE = [
@@ -77,7 +77,7 @@ self.addEventListener('fetch', function(event) {
     const url = event.request.url;
 
     // Per le chiamate API e immagini esterne: network first
-    if (url.includes('jikan.moe') || url.includes('myanimelist.net')) {
+    if (url.includes('anilist.co')) {
         event.respondWith(
             fetch(event.request)
                 .catch(function() {

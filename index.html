@@ -4,33 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Anime Tracker</title>
-
-    <!-- PWA: collega il manifest (nome, icone, colori per Android/Chrome) -->
     <link rel="manifest" href="manifest.json">
-
-    <!-- Favicon: icona nel tab del browser (PC/desktop) -->
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="shortcut icon" href="icon-192.png">
-
-    <!-- Colore della barra di stato su Android -->
     <meta name="theme-color" content="#e94560">
-
-    <!-- Supporto "Aggiungi alla schermata Home" su iOS/Safari -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="AnimeTracker">
     <link rel="apple-touch-icon" href="icon-192.png">
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
+    <!-- HEADER — cliccabile → torna alla home -->
+    <header id="main-header" title="Torna alla home">
         <button id="btn-menu" class="btn-hamburger" title="Apri menu">☰</button>
         <h1>🎌 Anime Tracker</h1>
     </header>
 
-    <!-- OVERLAY: chiude la sidebar cliccando fuori -->
+    <!-- OVERLAY sidebar -->
     <div id="sidebar-overlay" class="sidebar-overlay nascosto"></div>
 
     <!-- SIDEBAR -->
@@ -48,6 +40,19 @@
             </button>
         </div>
 
+        <!-- NAVIGAZIONE -->
+        <div class="sidebar-sezione">
+            <p class="sidebar-label">Navigazione</p>
+            <button id="btn-home-sidebar" class="sidebar-nav-btn active">🏠 Home</button>
+        </div>
+
+        <!-- LE MIE LISTE -->
+        <div class="sidebar-sezione">
+            <p class="sidebar-label">Le mie liste</p>
+            <div id="sidebar-liste-gestione"></div>
+            <button id="btn-nuova-lista" class="sidebar-btn sidebar-btn-add">➕ Nuova lista</button>
+        </div>
+
         <div class="sidebar-sezione">
             <p class="sidebar-label">Dati</p>
             <button id="btn-esporta" class="sidebar-btn">📤 Esporta dati</button>
@@ -56,40 +61,61 @@
         </div>
     </aside>
 
-    <!-- RICERCA ESTERNA (API Jikan) -->
-    <div class="search-container">
-        <div class="search-bar">
-            <input type="text" id="search-input" placeholder="Cerca un anime da aggiungere..." autocomplete="off">
-            <button id="search-btn">🔍 Cerca</button>
+    <!-- TOAST AGGIORNAMENTO (persistente, per nuove versioni SW) -->
+    <div id="toast-aggiornamento" class="toast-aggiornamento nascosto">
+        🔄 Aggiornamento disponibile
+        <button id="btn-ricarica">Ricarica</button>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         HOME PAGE
+         ═══════════════════════════════════════ -->
+    <div id="home-page" class="home-page">
+
+        <!-- Barra di ricerca -->
+        <div class="search-container">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Cerca un anime da aggiungere..." autocomplete="off">
+                <button id="search-btn">🔍 Cerca</button>
+            </div>
+            <div id="search-results" class="search-results nascosto"></div>
         </div>
-        <div id="search-results" class="search-results nascosto"></div>
-    </div>
 
-    <!-- NAVIGAZIONE TAB -->
-    <nav class="tabs">
-        <button class="tab active" data-tab="in-corso">▶ In corso</button>
-        <button class="tab" data-tab="da-vedere">📋 Da vedere</button>
-        <button class="tab" data-tab="completati">✅ Completati</button>
-    </nav>
+        <!-- Carosello anime del momento -->
+        <div class="trending-section">
+            <p class="trending-label">🔥 Anime del momento</p>
+            <div id="carosello" class="carosello">
+                <!-- Contenuto generato da JS -->
+                <div id="carosello-inner" class="carosello-inner">
+                    <div class="carosello-loading">⏳ Caricamento...</div>
+                </div>
+                <button class="carosello-arrow carosello-prev" id="carousel-prev">‹</button>
+                <button class="carosello-arrow carosello-next" id="carousel-next">›</button>
+                <div id="carosello-dots" class="carosello-dots"></div>
+            </div>
+        </div>
 
-    <!-- BARRA FILTRI (ricerca nei salvati + chip generi) -->
-    <div class="filtri-container">
-        <input type="text" id="filtro-testo" placeholder="🔎 Cerca nei tuoi anime...">
-        <div id="filtro-generi" class="generi-chips"></div>
-    </div>
+    </div><!-- fine home-page -->
 
-    <!-- LISTE -->
-    <main>
-        <section id="in-corso" class="tab-content active">
-            <div class="anime-grid"></div>
-        </section>
-        <section id="da-vedere" class="tab-content">
-            <div class="anime-grid"></div>
-        </section>
-        <section id="completati" class="tab-content">
-            <div class="anime-grid"></div>
-        </section>
-    </main>
+    <!-- ═══════════════════════════════════════
+         LISTE VIEW (tabs + filtri + contenuto)
+         ═══════════════════════════════════════ -->
+    <div id="liste-view" class="nascosto">
+
+        <!-- Tab navigation — generata dinamicamente da JS -->
+        <nav class="tabs" id="tabs-container"></nav>
+
+        <!-- Barra filtri -->
+        <div class="filtri-container">
+            <input type="text" id="filtro-testo" placeholder="🔎 Cerca nei tuoi anime...">
+            <div id="filtro-generi" class="generi-chips"></div>
+        </div>
+
+        <!-- Sezioni contenuto — generate dinamicamente da JS -->
+        <main id="main-contenuto"></main>
+
+    </div><!-- fine liste-view -->
+
 
     <!-- MODAL: AGGIUNTA / SPOSTAMENTO lista -->
     <div id="modal-overlay" class="modal-overlay nascosto">
@@ -103,25 +129,11 @@
                 </div>
             </div>
             <p class="modal-domanda">Dove vuoi aggiungere questo anime?</p>
-            <div class="modal-opzioni">
-                <button class="modal-btn" data-lista="in-corso">▶ In corso</button>
-                <button class="modal-btn" data-lista="da-vedere">📋 Da vedere</button>
-                <button class="modal-btn" data-lista="completato">✅ Completato</button>
-                <button class="modal-btn" data-lista="droppato">❌ Droppato</button>
-                <button class="modal-btn" data-lista="in-attesa">⏸ In attesa</button>
-            </div>
-            <div id="modal-priorita" class="nascosto">
-                <p class="modal-domanda">Che priorità ha?</p>
-                <div class="modal-opzioni">
-                    <button class="priorita-btn" data-priorita="alta">⭐ Alta</button>
-                    <button class="priorita-btn" data-priorita="media">★ Media</button>
-                    <button class="priorita-btn" data-priorita="bassa">☆ Bassa</button>
-                </div>
-            </div>
+            <div id="modal-opzioni-lista" class="modal-opzioni"></div>
         </div>
     </div>
 
-    <!-- MODAL: DETTAGLIO ANIME (apre cliccando sulla copertina) -->
+    <!-- MODAL: DETTAGLIO ANIME -->
     <div id="modal-dettaglio" class="modal-overlay nascosto">
         <div class="modal modal-grande">
             <button id="dettaglio-chiudi" class="modal-chiudi">✕</button>
@@ -129,13 +141,13 @@
             <div class="dettaglio-header">
                 <img id="dettaglio-img" src="" alt="">
                 <div class="dettaglio-meta">
-                    <!-- Entrambi i titoli: CSS ne mostra solo uno in base alla lingua -->
                     <h2 class="titolo-orig" id="dettaglio-titolo-orig"></h2>
                     <h2 class="titolo-en"   id="dettaglio-titolo-en"></h2>
                     <div class="dettaglio-stats">
                         <span id="dettaglio-score"></span>
                         <span id="dettaglio-anno"></span>
                         <span id="dettaglio-stato-anime"></span>
+                        <span id="dettaglio-lista-corrente" class="dettaglio-lista-badge"></span>
                     </div>
                     <div id="dettaglio-generi-lista" class="dettaglio-generi"></div>
                 </div>
@@ -143,8 +155,7 @@
 
             <p id="dettaglio-trama" class="dettaglio-trama"></p>
 
-            <!-- Sezione episodio: visibile solo per anime "in corso" -->
-            <div id="dettaglio-ep-section" class="nascosto">
+            <div id="dettaglio-ep-section">
                 <p class="modal-domanda">Vai all'episodio:</p>
                 <div class="dettaglio-ep-row">
                     <button id="dettaglio-ep-meno" class="ep-btn">−</button>
@@ -161,7 +172,50 @@
         </div>
     </div>
 
-    <!-- TOAST: notifica temporanea in basso -->
+    <!-- MODAL: ANTEPRIMA ANIME (da ricerca / carosello) -->
+    <div id="modal-anteprima" class="modal-overlay nascosto">
+        <div class="modal modal-grande">
+            <button id="anteprima-chiudi" class="modal-chiudi">✕</button>
+
+            <div class="dettaglio-header">
+                <img id="anteprima-img" src="" alt="">
+                <div class="dettaglio-meta">
+                    <h2 class="titolo-orig" id="anteprima-titolo-orig"></h2>
+                    <h2 class="titolo-en"   id="anteprima-titolo-en"></h2>
+                    <div class="dettaglio-stats">
+                        <span id="anteprima-score"></span>
+                        <span id="anteprima-anno"></span>
+                        <span id="anteprima-stato"></span>
+                    </div>
+                    <div id="anteprima-generi" class="dettaglio-generi"></div>
+                </div>
+            </div>
+
+            <p id="anteprima-trama" class="dettaglio-trama"></p>
+
+            <!-- Badge visibile solo se l'anime è già in una lista -->
+            <div id="anteprima-lista-badge" class="anteprima-lista-badge nascosto"></div>
+
+            <p class="modal-domanda">Aggiungi a una lista:</p>
+            <div id="anteprima-opzioni-lista" class="modal-opzioni"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: NUOVA LISTA -->
+    <div id="modal-nuova-lista" class="modal-overlay nascosto">
+        <div class="modal">
+            <button id="nuova-lista-chiudi" class="modal-chiudi">✕</button>
+            <h3 class="nuova-lista-titolo">Nuova lista</h3>
+            <p class="modal-domanda">Nome</p>
+            <input type="text" id="nuova-lista-nome" class="input-lista-nome"
+                   placeholder="Es. Preferiti, Estate 2024..." maxlength="30">
+            <p class="modal-domanda" style="margin-top:16px;">Icona</p>
+            <div id="nuova-lista-icone" class="icone-picker"></div>
+            <button id="nuova-lista-salva" class="btn-lista-salva">✓ Crea lista</button>
+        </div>
+    </div>
+
+    <!-- TOAST normale -->
     <div id="toast" class="toast nascosto"></div>
 
     <script src="script.js"></script>
