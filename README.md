@@ -2,7 +2,7 @@
 
 > *Track what you watch. Never lose your place again.*
 
-A clean, fast, installable Progressive Web App to manage your anime watchlist — built from scratch with vanilla HTML, CSS and JavaScript, powered by the [Jikan API](https://jikan.moe/) (MyAnimeList data).
+A clean, fast, installable Progressive Web App to manage your anime watchlist — built from scratch with vanilla HTML, CSS and JavaScript, powered by the [AniList API](https://AniList.moe/) (MyAnimeList data).
 
 Works on **desktop and Android** as a native-feeling app, with full offline support once installed.
 
@@ -15,9 +15,6 @@ Organize every anime into exactly the right bucket:
 - **▶ In corso** — currently watching, with per-episode progress tracking
 - **📋 Da vedere** — backlog, with three priority levels (alta / media / bassa)
 - **✅ Completati** — finished, dropped, or on hold
-
-### 🔍 Real Search via API
-Search the entire MyAnimeList database in real time. Every result comes with cover art, episode count, and a one-tap **+ Aggiungi** button.
 
 ### 📖 Anime Detail Panel
 Tap any cover to open a full detail sheet:
@@ -62,7 +59,7 @@ All data is saved in `localStorage` — your lists survive browser restarts, tab
 | Styling | CSS3 (custom properties, grid, flexbox, responsive) |
 | Logic | Vanilla JavaScript (ES6+, async/await, event delegation) |
 | Data | `localStorage` (JSON) |
-| Anime data | [Jikan API v4](https://docs.api.jikan.moe/) — free, no key required |
+| Anime data | AniList — free, no key required |
 | Offline | Service Worker (cache-first for app files, network-first for API) |
 | Install | Web App Manifest |
 
@@ -143,7 +140,7 @@ That's your permanent, HTTPS-secured, installable PWA URL. Share it with anyone.
 ### Data Flow
 
 ```
-User searches → fetch() → Jikan API → results cached in memory
+User searches → fetch() → AniList API → results cached in memory
 User taps "+ Aggiungi" → modal → choose list → saved to localStorage
 Page renders → reads localStorage → builds HTML cards via template literals
 ```
@@ -174,7 +171,7 @@ Page renders → reads localStorage → builds HTML cards via template literals
 This app was built as a **learning project** — starting from zero with a blank HTML file and building up feature by feature:
 
 1. Static layout with hardcoded placeholder cards
-2. Real API search with Jikan
+2. Real API search with AniList
 3. `localStorage` persistence
 4. Dynamic rendering and event delegation
 5. Genres, title toggle, filter system
