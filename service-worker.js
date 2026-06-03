@@ -14,7 +14,7 @@
 // (o con connessione lenta) una volta installata.
 // =============================================
 
-const CACHE_NAME = 'anime-tracker-v7';
+const CACHE_NAME = 'anime-tracker-v10';
 
 // File dell'app da mettere in cache al primo avvio
 const FILE_DA_CACHARE = [

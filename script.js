@@ -180,13 +180,144 @@ function aggiornaSidebarListe() {
     const container = document.getElementById('sidebar-liste-gestione');
     container.innerHTML = liste.map(l => `
         <div class="sidebar-lista-item${vistaCorrente === l.id ? ' attiva' : ''}" data-nav-lista="${l.id}">
+            <span class="drag-handle" title="Trascina per riordinare">⠿</span>
             <span class="sidebar-lista-icona">${l.icona}</span>
             <span class="sidebar-lista-nome">${l.nome}</span>
-            ${l.removibile
-                ? `<button class="btn-rimuovi-lista" data-id="${l.id}" title="Rimuovi lista">✕</button>`
-                : ''}
+            <div class="sidebar-lista-azioni">
+                <button class="btn-modifica-lista" data-id="${l.id}" title="Modifica lista">✏️</button>
+                ${l.removibile
+                    ? `<button class="btn-rimuovi-lista" data-id="${l.id}" title="Rimuovi lista">✕</button>`
+                    : ''}
+            </div>
         </div>
     `).join('');
+
+    setupListaDragDrop();
+}
+
+// =============================================
+// DRAG & DROP — RIORDINO LISTE SIDEBAR
+// Funziona su desktop (mouse) e mobile (touch).
+// Nessuna evidenziazione della destinazione —
+// il feedback è solo l'elemento che si trascina.
+// =============================================
+let dndSrcNavLista   = null; // ID lista in dragging (desktop)
+let touchDragSrc     = null; // elemento DOM in dragging (mobile)
+let touchDragClone   = null; // clone visivo che segue il dito
+let touchDragOffsetY = 0;    // offset touch → bordo superiore item
+
+function setupListaDragDrop() {
+    const container = document.getElementById('sidebar-liste-gestione');
+
+    container.querySelectorAll('.sidebar-lista-item').forEach(item => {
+        const handle = item.querySelector('.drag-handle');
+        if (!handle) return;
+
+        // ── DESKTOP: HTML5 Drag & Drop ────────────────────────────
+        // Rende l'item draggable solo quando si afferra l'handle
+        handle.addEventListener('mousedown', () => {
+            item.setAttribute('draggable', 'true');
+        });
+
+        item.addEventListener('dragstart', e => {
+            dndSrcNavLista = item.dataset.navLista;
+            e.dataTransfer.effectAllowed = 'move';
+            // Piccolo delay per far apparire il ghost prima di nascondere l'originale
+            setTimeout(() => item.classList.add('dnd-dragging'), 0);
+        });
+
+        item.addEventListener('dragend', () => {
+            item.removeAttribute('draggable');
+            item.classList.remove('dnd-dragging');
+            dndSrcNavLista = null;
+        });
+
+        item.addEventListener('dragover', e => {
+            if (item.dataset.navLista === dndSrcNavLista) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+        });
+
+        item.addEventListener('drop', e => {
+            e.preventDefault();
+            const destId = item.dataset.navLista;
+            if (dndSrcNavLista && destId && dndSrcNavLista !== destId) {
+                riordinaListe(dndSrcNavLista, destId);
+            }
+        });
+
+        // ── MOBILE: Touch Drag ────────────────────────────────────
+        handle.addEventListener('touchstart', e => {
+            const touch  = e.touches[0];
+            const rect   = item.getBoundingClientRect();
+            touchDragSrc = item;
+            touchDragOffsetY = touch.clientY - rect.top;
+
+            // Clone visivo che segue il dito
+            touchDragClone = item.cloneNode(true);
+            Object.assign(touchDragClone.style, {
+                position:     'fixed',
+                top:          rect.top + 'px',
+                left:         rect.left + 'px',
+                width:        rect.width + 'px',
+                zIndex:       '500',
+                opacity:      '0.88',
+                pointerEvents:'none',
+                boxShadow:    '0 8px 28px rgba(0,0,0,0.55)',
+                borderRadius: '8px',
+            });
+            document.body.appendChild(touchDragClone);
+            item.classList.add('dnd-dragging');
+        }, { passive: true });
+
+        handle.addEventListener('touchmove', e => {
+            if (!touchDragClone) return;
+            e.preventDefault(); // blocca scroll durante drag
+            const touch = e.touches[0];
+            touchDragClone.style.top = (touch.clientY - touchDragOffsetY) + 'px';
+        }, { passive: false });
+
+        handle.addEventListener('touchend', e => {
+            if (!touchDragClone || !touchDragSrc) return;
+            const touch = e.changedTouches[0];
+
+            // Nascondi il clone per trovare l'elemento sottostante
+            touchDragClone.style.display = 'none';
+            const el = document.elementFromPoint(touch.clientX, touch.clientY)
+                           ?.closest('.sidebar-lista-item');
+            touchDragClone.style.display = '';
+
+            touchDragClone.remove();
+            touchDragClone = null;
+            touchDragSrc.classList.remove('dnd-dragging');
+
+            const srcId  = touchDragSrc.dataset.navLista;
+            const destId = el?.dataset.navLista;
+            touchDragSrc = null;
+
+            if (destId && srcId && destId !== srcId) {
+                riordinaListe(srcId, destId);
+            }
+        }, { passive: true });
+    });
+}
+
+function riordinaListe(srcId, destId) {
+    const tutto = leggiTutto();
+    const liste = tutto.settings.liste;
+    const srcIdx  = liste.findIndex(l => l.id === srcId);
+    const destIdx = liste.findIndex(l => l.id === destId);
+    if (srcIdx === -1 || destIdx === -1 || srcIdx === destIdx) return;
+
+    const [item] = liste.splice(srcIdx, 1);
+    liste.splice(destIdx, 0, item);
+    tutto.settings.liste = liste;
+    scriviTutto(tutto);
+
+    generaTabs();
+    aggiornaSidebarListe();
+    // se si è in vista lista, ri-renderizza per rispettare il nuovo ordine tabs
+    if (vistaCorrente !== 'home') navigaA(vistaCorrente);
 }
 
 function aggiornaModalListe() {
@@ -200,10 +331,21 @@ function aggiornaModalListe() {
     });
 }
 
-// Click sulle liste nella sidebar → naviga
+// Click sulle liste nella sidebar → naviga / modifica / rimuovi
 document.getElementById('sidebar-liste-gestione').addEventListener('click', function(e) {
+    // Rimuovi
     const btnRimuovi = e.target.closest('.btn-rimuovi-lista');
     if (btnRimuovi) { rimuoviLista(btnRimuovi.dataset.id); return; }
+
+    // Modifica
+    const btnModifica = e.target.closest('.btn-modifica-lista');
+    if (btnModifica) { apriModalModificaLista(btnModifica.dataset.id); return; }
+
+    // Drag handle — non naviga
+    if (e.target.closest('.drag-handle')) return;
+    if (e.target.closest('.sidebar-lista-azioni')) return;
+
+    // Naviga alla lista
     const item = e.target.closest('.sidebar-lista-item');
     if (item && item.dataset.navLista) {
         navigaA(item.dataset.navLista);
@@ -242,8 +384,11 @@ function creaCard(anime, listaId) {
         `<span class="card-genere-chip ${g === 'Isekai' ? 'isekai' : ''}">${g}</span>`
     ).join('');
 
-    const totale = anime.episodiTotali ? `<span class="ep-totale">/ ${anime.episodiTotali}</span>` : '';
-    const epTracker = `
+    const isCompletati = listaId === 'completati';
+
+    // Tracker episodio — nascosto nella lista completati
+    const totale    = anime.episodiTotali ? `<span class="ep-totale">/ ${anime.episodiTotali}</span>` : '';
+    const epTracker = isCompletati ? '' : `
         <div class="episodio-tracker">
             <span class="ep-label">Episodio</span>
             <div class="ep-controlli">
@@ -254,6 +399,15 @@ function creaCard(anime, listaId) {
             </div>
         </div>`;
 
+    // Badge stato (✅/❌) — solo nella lista completati
+    const statoHtml = isCompletati ? `
+        <div class="stato-chips">
+            <button class="stato-chip completato${anime.stato === 'completato' ? ' attivo' : ''}"
+                    data-id="${anime.id}" data-stato="completato">✅ Completato</button>
+            <button class="stato-chip droppato${anime.stato === 'droppato' ? ' attivo' : ''}"
+                    data-id="${anime.id}" data-stato="droppato">❌ Droppato</button>
+        </div>` : '';
+
     return `
         <div class="anime-card" data-id="${anime.id}">
             <img src="${anime.immagine}" alt="${anime.titolo}" loading="lazy">
@@ -262,6 +416,7 @@ function creaCard(anime, listaId) {
                 <h3 class="titolo-en">${anime.titolo_en || anime.titolo}</h3>
                 <div class="card-generi">${generiHtml}</div>
                 ${epTracker}
+                ${statoHtml}
                 <div class="card-azioni">
                     <button class="btn-sposta"  data-id="${anime.id}" title="Sposta">✏️</button>
                     <button class="btn-rimuovi" data-id="${anime.id}" data-lista="${listaId}" title="Rimuovi">🗑</button>
@@ -272,24 +427,47 @@ function creaCard(anime, listaId) {
 
 
 // =============================================
-// CHIP GENERI
+// CHIP GENERI — con toggle collassa/espandi
 // =============================================
-let filtroGenereAttivo = 'tutti';
+let filtroGenereAttivo  = 'tutti';
+let filtriGenereAperti  = false;  // i chip sono collassati di default
 
 function aggiornachipGeneri() {
-    const lista     = tabAttivo();
-    const dati      = leggiDati();
-    const anime     = dati[lista] || [];
-    const container = document.getElementById('filtro-generi');
-    const generiSet = new Set();
+    const lista       = tabAttivo();
+    const dati        = leggiDati();
+    const anime       = dati[lista] || [];
+    const container   = document.getElementById('filtro-generi');
+    const btnToggle   = document.getElementById('btn-toggle-filtri');
+    const generiSet   = new Set();
     anime.forEach(a => (a.generi || []).forEach(g => generiSet.add(g)));
-    if (generiSet.size === 0) { container.innerHTML = ''; return; }
+
+    if (generiSet.size === 0) {
+        container.innerHTML = '';
+        container.classList.add('nascosto');
+        if (btnToggle) btnToggle.style.display = 'none';
+        return;
+    }
+
+    // Mostra il bottone toggle
+    if (btnToggle) btnToggle.style.display = '';
+
     let html = `<button class="chip-genere ${filtroGenereAttivo === 'tutti' ? 'active' : ''}" data-genere="tutti">Tutti</button>`;
     [...generiSet].sort().forEach(g => {
         html += `<button class="chip-genere ${filtroGenereAttivo === g ? 'active' : ''}" data-genere="${g}">${g}</button>`;
     });
     container.innerHTML = html;
+
+    // Rispetta lo stato aperto/chiuso
+    container.classList.toggle('nascosto', !filtriGenereAperti);
+    if (btnToggle) btnToggle.classList.toggle('active', filtriGenereAperti);
 }
+
+document.getElementById('btn-toggle-filtri').addEventListener('click', function() {
+    filtriGenereAperti = !filtriGenereAperti;
+    const container = document.getElementById('filtro-generi');
+    container.classList.toggle('nascosto', !filtriGenereAperti);
+    this.classList.toggle('active', filtriGenereAperti);
+});
 
 document.getElementById('filtro-generi').addEventListener('click', function(e) {
     if (!e.target.classList.contains('chip-genere')) return;
@@ -322,6 +500,7 @@ function applicaFiltri() {
 
 function resetFiltri() {
     filtroGenereAttivo = 'tutti';
+    filtriGenereAperti = false;
     document.getElementById('filtro-testo').value = '';
 }
 
@@ -369,6 +548,20 @@ document.getElementById('main-contenuto').addEventListener('click', function(e) 
         scriviDati(dati);
         return;
     }
+    // Chip stato (✅/❌) nella lista completati
+    if (e.target.classList.contains('stato-chip')) {
+        const id    = parseInt(e.target.dataset.id);
+        const nuovo = e.target.dataset.stato;
+        const dati  = leggiDati();
+        const anime = dati['completati']?.find(a => a.id === id);
+        if (!anime) return;
+        // Toggle: click sullo stesso stato lo deseleziona
+        anime.stato = anime.stato === nuovo ? null : nuovo;
+        scriviDati(dati);
+        renderizzaSezione('completati');
+        return;
+    }
+
     if (e.target.classList.contains('btn-rimuovi')) {
         const id    = parseInt(e.target.dataset.id);
         const lista = e.target.dataset.lista;
@@ -399,7 +592,7 @@ function completaAnime(id, listaCorrente) {
     if (!anime) return;
     dati[listaCorrente] = dati[listaCorrente].filter(a => a.id !== id);
     if (!dati['completati']) dati['completati'] = [];
-    dati['completati'].push({ ...anime });
+    dati['completati'].push({ ...anime, stato: 'completato' });
     scriviDati(dati);
     renderizzaTutte();
     const nome = document.body.classList.contains('lingua-en') ? (anime.titolo_en || anime.titolo) : anime.titolo;
@@ -429,9 +622,9 @@ const searchResults = document.getElementById('search-results');
 const ANILIST_SEARCH = `
 query ($search: String, $perPage: Int) {
     Page(perPage: $perPage) {
-        media(search: $search, type: ANIME, sort: SEARCH_MATCH) {
+        media(search: $search, type: ANIME, sort: [SEARCH_MATCH, POPULARITY_DESC]) {
             id title { romaji english }
-            coverImage { large }
+            coverImage { large extraLarge }
             episodes status season seasonYear
             description(asHtml: false)
             genres averageScore startDate { year }
@@ -466,7 +659,7 @@ async function cercaAnime() {
         const res  = await fetch('https://graphql.anilist.co', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ query: ANILIST_SEARCH, variables: { search: testo, perPage: 12 } })
+            body: JSON.stringify({ query: ANILIST_SEARCH, variables: { search: testo, perPage: 30 } })
         });
         const json  = await res.json();
         const lista = json.data?.Page?.media;
@@ -486,13 +679,20 @@ function mostraRisultati(lista, query) {
         </div>
         <div class="risultati-grid">`;
     lista.forEach(anime => {
-        const gia = trovaLista(anime.id);
+        // Null-safety: alcuni anime di AniList possono avere coverImage/title null
+        if (!anime || !anime.id) return;
+        const titolo    = anime.title?.romaji || 'Titolo sconosciuto';
+        const titoloEn  = anime.title?.english || titolo;
+        const coverSrc  = anime.coverImage?.extraLarge || anime.coverImage?.large || '';
+        const gia       = trovaLista(anime.id);
         html += `
             <div class="anime-card" data-id="${anime.id}" title="Clicca per i dettagli">
-                <img src="${anime.coverImage.large}" alt="${anime.title.romaji}" loading="lazy">
+                ${coverSrc
+                    ? `<img src="${coverSrc}" alt="${titolo}" loading="lazy">`
+                    : `<div class="cover-placeholder">🎌</div>`}
                 <div class="anime-info">
-                    <h3 class="titolo-orig">${anime.title.romaji}</h3>
-                    <h3 class="titolo-en">${anime.title.english || anime.title.romaji}</h3>
+                    <h3 class="titolo-orig">${titolo}</h3>
+                    <h3 class="titolo-en">${titoloEn}</h3>
                 </div>
                 <button class="btn-aggiungi ${gia ? 'aggiunto' : ''}" data-id="${anime.id}" ${gia ? 'disabled' : ''}>
                     ${gia ? '✓ Aggiunto' : '+ Aggiungi'}
@@ -729,6 +929,8 @@ function salvaAnime(listaId) {
         score: animeCorrente.score, anno: animeCorrente.anno, episodiTotali: animeCorrente.episodiTotali,
         statoAniList: animeCorrente.statoAniList || null, stagione: animeCorrente.stagione || null,
         episodio: episodioSalvato,
+        // Aggiunta a "completati" → flag automatico; altrimenti preserva stato precedente
+        stato: listaId === 'completati' ? 'completato' : (vecchio?.stato || null),
     };
     dati[listaId].push(nuovo);
     scriviDati(dati);
@@ -738,8 +940,8 @@ function salvaAnime(listaId) {
     // Aggiorna bottone nel carosello se visibile
     if (vistaCorrente === 'home') mostraSlide(caroselloIndex);
 
-    // Aggiorna bottone nei risultati di ricerca
-    const btnRes = searchResults.querySelector(`[data-id="${nuovo.id}"]`);
+    // Aggiorna bottone nei risultati di ricerca (selettore specifico sul .btn-aggiungi)
+    const btnRes = searchResults.querySelector(`.btn-aggiungi[data-id="${nuovo.id}"]`);
     if (btnRes) { btnRes.textContent = '✓ Aggiunto'; btnRes.classList.add('aggiunto'); btnRes.disabled = true; }
 
     chiudiModal();
@@ -950,23 +1152,48 @@ function rimuoviLista(listaId) {
 
 
 // =============================================
-// MODAL NUOVA LISTA
+// MODAL NUOVA LISTA / MODIFICA LISTA
+// Il modale è condiviso: 'modalListaMode' determina il comportamento.
 // =============================================
 let iconaSelezionata = ICONE_DISPONIBILI[0];
+let modalListaMode   = 'crea';    // 'crea' | 'modifica'
+let modalListaId     = null;      // ID della lista in modifica
 
 function apriModalNuovaLista() {
+    modalListaMode   = 'crea';
+    modalListaId     = null;
     iconaSelezionata = ICONE_DISPONIBILI[0];
     document.getElementById('nuova-lista-nome').value = '';
+    document.querySelector('.nuova-lista-titolo').textContent = 'Nuova lista';
+    document.getElementById('nuova-lista-salva').textContent  = '✓ Crea lista';
     renderizzaIconePicker();
     document.getElementById('modal-nuova-lista').classList.remove('nascosto');
     setTimeout(() => document.getElementById('nuova-lista-nome').focus(), 150);
 }
+
+function apriModalModificaLista(listaId) {
+    const lista = getListe().find(l => l.id === listaId);
+    if (!lista) return;
+    modalListaMode   = 'modifica';
+    modalListaId     = listaId;
+    iconaSelezionata = lista.icona;
+    document.getElementById('nuova-lista-nome').value = lista.nome;
+    document.querySelector('.nuova-lista-titolo').textContent = 'Modifica lista';
+    document.getElementById('nuova-lista-salva').textContent  = '✓ Salva modifiche';
+    renderizzaIconePicker();
+    chiudiSidebar();
+    document.getElementById('modal-nuova-lista').classList.remove('nascosto');
+    setTimeout(() => document.getElementById('nuova-lista-nome').focus(), 150);
+}
+
 function chiudiModalNuovaLista() { document.getElementById('modal-nuova-lista').classList.add('nascosto'); }
+
 function renderizzaIconePicker() {
     document.getElementById('nuova-lista-icone').innerHTML = ICONE_DISPONIBILI.map(ic =>
         `<button class="icona-btn${ic === iconaSelezionata ? ' selezionata' : ''}" data-icona="${ic}">${ic}</button>`
     ).join('');
 }
+
 document.getElementById('nuova-lista-chiudi').addEventListener('click', chiudiModalNuovaLista);
 document.getElementById('modal-nuova-lista').addEventListener('click', e => {
     if (e.target === document.getElementById('modal-nuova-lista')) chiudiModalNuovaLista();
@@ -977,20 +1204,39 @@ document.getElementById('nuova-lista-icone').addEventListener('click', function(
     iconaSelezionata = btn.dataset.icona;
     renderizzaIconePicker();
 });
+
 document.getElementById('nuova-lista-salva').addEventListener('click', function() {
     const nome = document.getElementById('nuova-lista-nome').value.trim();
     if (!nome) { mostraToast('⚠️ Inserisci un nome per la lista!'); return; }
-    const id         = 'lista_' + Date.now();
-    const nuovaLista = { id, nome, icona: iconaSelezionata, removibile: true };
-    const tutto      = leggiTutto();
-    tutto.settings.liste.push(nuovaLista);
-    tutto.anime[id] = [];
-    scriviTutto(tutto);
-    chiudiModalNuovaLista();
-    generaTabs();
-    navigaA(id); // vai direttamente alla nuova lista
-    mostraToast(`✅ Lista "${iconaSelezionata} ${nome}" creata!`);
+
+    if (modalListaMode === 'modifica') {
+        // ── Modifica lista esistente ──────────────────────────────
+        const tutto = leggiTutto();
+        const lista = tutto.settings.liste.find(l => l.id === modalListaId);
+        if (!lista) return;
+        lista.nome  = nome;
+        lista.icona = iconaSelezionata;
+        scriviTutto(tutto);
+        chiudiModalNuovaLista();
+        generaTabs();
+        aggiornaSidebarListe();
+        if (vistaCorrente !== 'home') renderizzaTutte();
+        mostraToast(`✅ Lista aggiornata!`);
+    } else {
+        // ── Crea nuova lista ──────────────────────────────────────
+        const id         = 'lista_' + Date.now();
+        const nuovaLista = { id, nome, icona: iconaSelezionata, removibile: true };
+        const tutto      = leggiTutto();
+        tutto.settings.liste.push(nuovaLista);
+        tutto.anime[id] = [];
+        scriviTutto(tutto);
+        chiudiModalNuovaLista();
+        generaTabs();
+        navigaA(id);
+        mostraToast(`✅ Lista "${iconaSelezionata} ${nome}" creata!`);
+    }
 });
+
 document.getElementById('nuova-lista-nome').addEventListener('keydown', e => {
     if (e.key === 'Enter') document.getElementById('nuova-lista-salva').click();
 });

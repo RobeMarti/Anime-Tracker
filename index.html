@@ -19,7 +19,7 @@
     <!-- HEADER — cliccabile → torna alla home -->
     <header id="main-header" title="Torna alla home">
         <button id="btn-menu" class="btn-hamburger" title="Apri menu">☰</button>
-        <h1>Anime Tracker</h1>
+        <h1>🎌 Anime Tracker</h1>
     </header>
 
     <!-- OVERLAY sidebar -->
@@ -107,8 +107,13 @@
 
         <!-- Barra filtri -->
         <div class="filtri-container">
-            <input type="text" id="filtro-testo" placeholder="🔎 Cerca nei tuoi anime...">
-            <div id="filtro-generi" class="generi-chips"></div>
+            <div class="filtri-row">
+                <input type="text" id="filtro-testo" placeholder="🔎 Cerca nei tuoi anime...">
+                <button id="btn-toggle-filtri" class="btn-toggle-filtri" title="Mostra/nascondi filtri genere">
+                    🏷 Filtri
+                </button>
+            </div>
+            <div id="filtro-generi" class="generi-chips nascosto"></div>
         </div>
 
         <!-- Sezioni contenuto — generate dinamicamente da JS -->

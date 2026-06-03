@@ -364,6 +364,31 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
     gap: 8px;
 }
 
+/* Riga: input testo + bottone toggle filtri */
+.filtri-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    max-width: 600px;
+}
+.filtri-row #filtro-testo { flex: 1; max-width: none; }
+
+/* Bottone toggle filtri genere */
+.btn-toggle-filtri {
+    padding: 8px 12px;
+    background-color: var(--bordo);
+    border: 1px solid var(--bordo);
+    border-radius: 8px;
+    color: var(--testo-secondario);
+    font-size: 0.8rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+    flex-shrink: 0;
+}
+.btn-toggle-filtri:hover  { border-color: var(--accento); color: var(--testo); }
+.btn-toggle-filtri.active { border-color: var(--accento); color: var(--accento); background-color: rgba(233,69,96,0.08); }
+
 #filtro-testo {
     width: 100%;
     max-width: 600px;
@@ -446,6 +471,18 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
     display: block;
 }
 
+/* Placeholder per anime senza cover */
+.cover-placeholder {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bordo);
+    font-size: 2rem;
+    color: var(--testo-secondario);
+}
+
 .anime-info {
     padding: 10px;
     display: flex;
@@ -506,21 +543,42 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
 .ep-totale { font-size: 0.75rem; color: var(--testo-secondario); }
 
 /* =============================================
-   BADGE PRIORITÀ E STATO
+   CHIPS STATO — lista completati
+   Cliccabili per marcare un anime come
+   ✅ Completato o ❌ Droppato
    ============================================= */
-.priorita, .stato {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 20px;
+.stato-chips {
+    display: flex;
+    gap: 4px;
+    margin-top: 2px;
 }
-.priorita.alta   { background-color: rgba(233,69,96,0.2);   color: #e94560; }
-.priorita.media  { background-color: rgba(255,193,7,0.2);   color: #ffc107; }
-.priorita.bassa  { background-color: rgba(100,100,120,0.3); color: var(--testo-secondario); }
-.stato.completato { background-color: rgba(40,167,69,0.2);  color: #28a745; }
-.stato.droppato   { background-color: rgba(220,53,69,0.2);  color: #dc3545; }
-.stato.in-attesa  { background-color: rgba(23,162,184,0.2); color: #17a2b8; }
+
+.stato-chip {
+    flex: 1;
+    font-size: 0.62rem;
+    padding: 4px 2px;
+    border: 1px solid var(--bordo);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--testo-secondario);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    white-space: nowrap;
+    font-weight: 600;
+}
+.stato-chip:hover { border-color: var(--accento); color: var(--testo); }
+
+.stato-chip.completato.attivo {
+    background-color: rgba(40,167,69,0.15);
+    border-color: #28a745;
+    color: #4caf77;
+}
+.stato-chip.droppato.attivo {
+    background-color: rgba(220,53,69,0.15);
+    border-color: #dc3545;
+    color: #dc3545;
+}
 
 /* =============================================
    BOTTONI AZIONE CARD
@@ -773,16 +831,40 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
 .sidebar-lista-item {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
+    gap: 6px;
+    padding: 7px 10px;
     border-radius: 8px;
     background-color: rgba(255,255,255,0.03);
     margin-bottom: 4px;
+    border: 1px solid transparent;
+    transition: opacity 0.2s, background-color 0.15s;
 }
+
+/* Drag handle ⠿ */
+.drag-handle {
+    color: var(--testo-secondario);
+    font-size: 1.1rem;
+    cursor: grab;
+    opacity: 0.35;
+    flex-shrink: 0;
+    line-height: 1;
+    user-select: none;
+    padding: 0 1px;
+    transition: opacity 0.15s;
+    touch-action: none; /* necessario per touch drag */
+}
+.drag-handle:hover { opacity: 0.8; }
+.drag-handle:active { cursor: grabbing; opacity: 1; }
+
+/* Stato mentre l'item viene trascinato */
+.sidebar-lista-item.dnd-dragging {
+    opacity: 0.35;
+}
+
 .sidebar-lista-icona {
     font-size: 1rem;
     flex-shrink: 0;
-    width: 22px;
+    width: 20px;
     text-align: center;
 }
 .sidebar-lista-nome {
@@ -793,20 +875,38 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
     white-space: nowrap;
     text-overflow: ellipsis;
 }
-.btn-rimuovi-lista {
+
+/* Wrapper bottoni azione (✏️ e ✕) — su desktop appaiono all'hover,
+   su touch (mobile) sempre visibili */
+.sidebar-lista-azioni {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+.sidebar-lista-item:hover .sidebar-lista-azioni { opacity: 1; }
+
+/* Su dispositivi touch non c'è hover: mostra sempre i bottoni */
+@media (hover: none) {
+    .sidebar-lista-azioni { opacity: 0.65; }
+}
+
+.btn-modifica-lista, .btn-rimuovi-lista {
     background: none;
     border: none;
-    color: var(--testo-secondario);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     cursor: pointer;
-    padding: 2px 6px;
+    padding: 3px 5px;
     border-radius: 4px;
-    opacity: 0.6;
-    transition: opacity 0.15s, background-color 0.15s, color 0.15s;
     line-height: 1;
     flex-shrink: 0;
+    color: var(--testo-secondario);
+    transition: background-color 0.15s, color 0.15s;
 }
-.btn-rimuovi-lista:hover { opacity: 1; color: #dc3545; background-color: rgba(220,53,69,0.1); }
+.btn-modifica-lista:hover { color: var(--accento); background-color: rgba(233,69,96,0.1); }
+.btn-rimuovi-lista:hover  { color: #dc3545; background-color: rgba(220,53,69,0.1); }
 
 /* Bottone aggiunta lista — variante verde */
 .sidebar-btn-add {
