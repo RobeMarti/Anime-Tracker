@@ -11,6 +11,174 @@ const ICONE_DISPONIBILI = [
     '💎','⭐','🌙','💤','🎌','🗂','✨','🎭','📺','🌈'
 ];
 
+// =============================================
+// INTERNAZIONALIZZAZIONE (i18n)
+// Per aggiungere una nuova lingua: aggiungere una
+// chiave in TRADUZIONI con le stesse chiavi di 'it'.
+// =============================================
+const TRADUZIONI = {
+    it: {
+        menu: 'Menu',
+        impostazioni: 'Impostazioni',
+        linguaTitoli: 'Lingua titoli',
+        linguaApp: 'Lingua app',
+        navigazione: 'Navigazione',
+        homeBtn: '🏠 Home',
+        leMieListe: 'Le mie liste',
+        nuovaListaBtn: '➕ Nuova lista',
+        dati: 'Dati',
+        esportaDatiBtn: '📤 Esporta dati',
+        importaDatiBtn: '📥 Importa dati',
+        searchPlaceholder: 'Cerca un anime da aggiungere...',
+        searchBtnTesto: '🔍 Cerca',
+        animeMomento: '🔥 Anime del momento',
+        filtroPlaceholder: '🔎 Cerca nei tuoi anime...',
+        filtriBtn: '🏷 Filtri',
+        caricamento: '⏳ Caricamento...',
+        erroreRete: '❌ Errore di rete.',
+        nessunoTrending: 'Nessun anime trovato.',
+        btnAggiungi: '+ Aggiungi',
+        nellaTuaLista: '✓ Nella tua lista',
+        ricercaInCorso: '⏳ Ricerca in corso...',
+        nessunoRisultato: 'Nessun anime trovato.',
+        erroreRicerca: '❌ Errore di rete. Riprova.',
+        risultatiPer: 'Risultati per',
+        aggiunto: '✓ Aggiunto',
+        episodioLabel: 'Episodio',
+        listaVuota: 'Nessun anime ancora.<br>Cercane uno nella barra di ricerca!',
+        nessunoFiltro: 'Nessun risultato trovato.',
+        tuttiGeneri: 'Tutti',
+        completatoChip: '✅ Completato',
+        droppato: '❌ Droppato',
+        doveAggiungere: 'Dove vuoi aggiungere questo anime?',
+        aggiungiALista: 'Aggiungi a una lista:',
+        vaiEpisodio: "Vai all'episodio:",
+        salva: 'Salva',
+        spostaLista: '✏️ Sposta lista',
+        nessunaTramaDisp: 'Nessuna trama disponibile.',
+        tramaNotaLingua: '🌐 Trama disponibile solo in inglese',
+        giaIn: 'Già in',
+        nuovaListaTitolo: 'Nuova lista',
+        modificaListaTitolo: 'Modifica lista',
+        nomeLabel: 'Nome',
+        iconaLabel: 'Icona',
+        creaListaBtn: '✓ Crea lista',
+        salvaModificheBtn: '✓ Salva modifiche',
+        listaNomePlaceholder: 'Es. Preferiti, Estate 2024...',
+        episodioAggiornato: '✅ Episodio aggiornato!',
+        listaAggiornata: '✅ Lista aggiornata!',
+        listaRimossa: '🗑 Lista rimossa.',
+        nomeListaObbligatorio: '⚠️ Inserisci un nome per la lista!',
+        nessunAnimeSalvato: '⚠️ Non hai ancora anime salvati!',
+        completatoToast: (nome) => `🎉 "${nome}" completato!`,
+        animeSalvato: (nome, icona, lista) => `✅ "${nome}" → ${icona} ${lista}!`,
+        listaCreata: (icona, nome) => `✅ Lista "${icona} ${nome}" creata!`,
+        esportati: (n) => `📦 Esportati ${n} anime!`,
+        importati: (n) => `✅ Importati ${n} anime!`,
+        confermaRimuoviConAnime: (nome, n) => `La lista "${nome}" contiene ${n} anime.\n\nRimuovendo la lista perderai tutti gli anime in essa.\n\nVuoi procedere?`,
+        confermaRimuoviVuota: (nome) => `Vuoi rimuovere la lista "${nome}"?`,
+        confermaImporta: (n) => `Trovati ${n} anime nel file.\n\n⚠️ I dati attuali verranno sostituiti.\n\nVuoi procedere?`,
+        erroreFileInvalido: '❌ File non valido: struttura non riconosciuta.',
+        erroreFileLeggibile: '❌ Errore: file non leggibile o corrotto.',
+        stagioni: { WINTER: '❄️ Inverno', SPRING: '🌸 Primavera', SUMMER: '☀️ Estate', FALL: '🍂 Autunno' },
+        statusAnime: {
+            RELEASING: '📡 In onda', FINISHED: '✅ Concluso',
+            NOT_YET_RELEASED: '📅 In arrivo', HIATUS: '⏸ In pausa', CANCELLED: '❌ Cancellato'
+        },
+    },
+    en: {
+        menu: 'Menu',
+        impostazioni: 'Settings',
+        linguaTitoli: 'Title language',
+        linguaApp: 'App language',
+        navigazione: 'Navigation',
+        homeBtn: '🏠 Home',
+        leMieListe: 'My lists',
+        nuovaListaBtn: '➕ New list',
+        dati: 'Data',
+        esportaDatiBtn: '📤 Export data',
+        importaDatiBtn: '📥 Import data',
+        searchPlaceholder: 'Search for an anime to add...',
+        searchBtnTesto: '🔍 Search',
+        animeMomento: '🔥 Trending now',
+        filtroPlaceholder: '🔎 Search your anime...',
+        filtriBtn: '🏷 Filters',
+        caricamento: '⏳ Loading...',
+        erroreRete: '❌ Network error.',
+        nessunoTrending: 'No anime found.',
+        btnAggiungi: '+ Add',
+        nellaTuaLista: '✓ In your list',
+        ricercaInCorso: '⏳ Searching...',
+        nessunoRisultato: 'No anime found.',
+        erroreRicerca: '❌ Network error. Try again.',
+        risultatiPer: 'Results for',
+        aggiunto: '✓ Added',
+        episodioLabel: 'Episode',
+        listaVuota: 'No anime yet.<br>Search for one above!',
+        nessunoFiltro: 'No results found.',
+        tuttiGeneri: 'All',
+        completatoChip: '✅ Completed',
+        droppato: '❌ Dropped',
+        doveAggiungere: 'Where do you want to add this anime?',
+        aggiungiALista: 'Add to a list:',
+        vaiEpisodio: 'Go to episode:',
+        salva: 'Save',
+        spostaLista: '✏️ Move to list',
+        nessunaTramaDisp: 'No synopsis available.',
+        tramaNotaLingua: '',
+        giaIn: 'Already in',
+        nuovaListaTitolo: 'New list',
+        modificaListaTitolo: 'Edit list',
+        nomeLabel: 'Name',
+        iconaLabel: 'Icon',
+        creaListaBtn: '✓ Create list',
+        salvaModificheBtn: '✓ Save changes',
+        listaNomePlaceholder: 'E.g. Favourites, Summer 2024...',
+        episodioAggiornato: '✅ Episode updated!',
+        listaAggiornata: '✅ List updated!',
+        listaRimossa: '🗑 List removed.',
+        nomeListaObbligatorio: '⚠️ Please enter a list name!',
+        nessunAnimeSalvato: '⚠️ No anime saved yet!',
+        completatoToast: (nome) => `🎉 "${nome}" completed!`,
+        animeSalvato: (nome, icona, lista) => `✅ "${nome}" → ${icona} ${lista}!`,
+        listaCreata: (icona, nome) => `✅ List "${icona} ${nome}" created!`,
+        esportati: (n) => `📦 Exported ${n} anime!`,
+        importati: (n) => `✅ Imported ${n} anime!`,
+        confermaRimuoviConAnime: (nome, n) => `List "${nome}" contains ${n} anime.\n\nRemoving it will delete all its anime.\n\nProceed?`,
+        confermaRimuoviVuota: (nome) => `Remove list "${nome}"?`,
+        confermaImporta: (n) => `Found ${n} anime in the file.\n\n⚠️ Current data will be replaced.\n\nProceed?`,
+        erroreFileInvalido: '❌ Invalid file: unrecognised structure.',
+        erroreFileLeggibile: '❌ Error: file unreadable or corrupted.',
+        stagioni: { WINTER: '❄️ Winter', SPRING: '🌸 Spring', SUMMER: '☀️ Summer', FALL: '🍂 Fall' },
+        statusAnime: {
+            RELEASING: '📡 Airing', FINISHED: '✅ Finished',
+            NOT_YET_RELEASED: '📅 Upcoming', HIATUS: '⏸ On hiatus', CANCELLED: '❌ Cancelled'
+        },
+    }
+};
+
+function getLinguaApp()  { return leggiTutto()?.settings?.linguaApp || 'it'; }
+function i18n()          { return TRADUZIONI[getLinguaApp()] || TRADUZIONI.it; }
+
+function applicaLingua() {
+    const t  = i18n();
+    const la = getLinguaApp();
+    // Elementi HTML statici con data-i18n
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const v = t[el.dataset.i18n];
+        if (v !== undefined) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const v = t[el.dataset.i18nPlaceholder];
+        if (v !== undefined) el.placeholder = v;
+    });
+    // Stato toggle lingua app
+    document.getElementById('toggle-lingua-app')?.classList.toggle('app-en', la === 'en');
+    // Ri-renderizza contenuto dinamico già visibile
+    if (vistaCorrente !== 'home') { renderizzaTutte(); aggiornachipGeneri(); }
+    if (trendingAnime.length > 0) mostraSlide(caroselloIndex);
+}
+
 function leggiTutto() {
     const raw = localStorage.getItem(CHIAVE);
     if (!raw) {
@@ -154,6 +322,15 @@ document.getElementById('toggle-lingua').addEventListener('click', function() {
     const tutto = leggiTutto();
     tutto.settings.lingua = document.body.classList.contains('lingua-en') ? 'en' : 'jp';
     scriviTutto(tutto);
+});
+
+// Toggle lingua interfaccia app (IT / EN)
+document.getElementById('toggle-lingua-app').addEventListener('click', function() {
+    const tutto = leggiTutto();
+    const nuova = (tutto.settings?.linguaApp === 'en') ? 'it' : 'en';
+    tutto.settings.linguaApp = nuova;
+    scriviTutto(tutto);
+    applicaLingua();
 });
 
 
@@ -373,7 +550,7 @@ function renderizzaSezione(listaId) {
     const grid  = document.querySelector(`#sezione-${listaId} .anime-grid`);
     if (!grid) return;
     if (anime.length === 0) {
-        grid.innerHTML = '<p class="lista-vuota">Nessun anime ancora.<br>Cercane uno nella barra di ricerca!</p>';
+        grid.innerHTML = `<p class="lista-vuota">${i18n().listaVuota}</p>`;
         return;
     }
     grid.innerHTML = anime.map(a => creaCard(a, listaId)).join('');
@@ -390,7 +567,7 @@ function creaCard(anime, listaId) {
     const totale    = anime.episodiTotali ? `<span class="ep-totale">/ ${anime.episodiTotali}</span>` : '';
     const epTracker = isCompletati ? '' : `
         <div class="episodio-tracker">
-            <span class="ep-label">Episodio</span>
+            <span class="ep-label">${i18n().episodioLabel}</span>
             <div class="ep-controlli">
                 <button class="ep-btn ep-meno" data-id="${anime.id}">−</button>
                 <span class="ep-numero">${anime.episodio || 0}</span>
@@ -403,9 +580,9 @@ function creaCard(anime, listaId) {
     const statoHtml = isCompletati ? `
         <div class="stato-chips">
             <button class="stato-chip completato${anime.stato === 'completato' ? ' attivo' : ''}"
-                    data-id="${anime.id}" data-stato="completato">✅ Completato</button>
+                    data-id="${anime.id}" data-stato="completato">${i18n().completatoChip}</button>
             <button class="stato-chip droppato${anime.stato === 'droppato' ? ' attivo' : ''}"
-                    data-id="${anime.id}" data-stato="droppato">❌ Droppato</button>
+                    data-id="${anime.id}" data-stato="droppato">${i18n().droppato}</button>
         </div>` : '';
 
     return `
@@ -451,7 +628,7 @@ function aggiornachipGeneri() {
     // Mostra il bottone toggle
     if (btnToggle) btnToggle.style.display = '';
 
-    let html = `<button class="chip-genere ${filtroGenereAttivo === 'tutti' ? 'active' : ''}" data-genere="tutti">Tutti</button>`;
+    let html = `<button class="chip-genere ${filtroGenereAttivo === 'tutti' ? 'active' : ''}" data-genere="tutti">${i18n().tuttiGeneri}</button>`;
     [...generiSet].sort().forEach(g => {
         html += `<button class="chip-genere ${filtroGenereAttivo === g ? 'active' : ''}" data-genere="${g}">${g}</button>`;
     });
@@ -494,7 +671,7 @@ function applicaFiltri() {
     const grid = document.querySelector(`#sezione-${lista} .anime-grid`);
     if (!grid) return;
     grid.innerHTML = anime.length === 0
-        ? '<p class="lista-vuota">Nessun risultato trovato.</p>'
+        ? `<p class="lista-vuota">${i18n().nessunoFiltro}</p>`
         : anime.map(a => creaCard(a, lista)).join('');
 }
 
@@ -596,7 +773,7 @@ function completaAnime(id, listaCorrente) {
     scriviDati(dati);
     renderizzaTutte();
     const nome = document.body.classList.contains('lingua-en') ? (anime.titolo_en || anime.titolo) : anime.titolo;
-    mostraToast(`🎉 "${nome}" completato!`);
+    mostraToast(i18n().completatoToast(nome));
 }
 
 
@@ -627,16 +804,12 @@ query ($search: String, $perPage: Int) {
             coverImage { large extraLarge }
             episodes status season seasonYear
             description(asHtml: false)
-            genres averageScore startDate { year }
+            genres averageScore popularity startDate { year }
         }
     }
 }`;
 
-const STAGIONI = { WINTER: '❄️ Inverno', SPRING: '🌸 Primavera', SUMMER: '☀️ Estate', FALL: '🍂 Autunno' };
-const STATUS_IT = {
-    RELEASING: '📡 In onda', FINISHED: '✅ Concluso',
-    NOT_YET_RELEASED: '📅 In arrivo', HIATUS: '⏸ In pausa', CANCELLED: '❌ Cancellato'
-};
+// STAGIONI e STATUS_IT sono ora dinamici tramite i18n().stagioni e i18n().statusAnime
 
 function pulisciDescrizione(testo) {
     if (!testo) return '';
@@ -646,35 +819,160 @@ function pulisciDescrizione(testo) {
 }
 function formattaStagione(season, year) {
     if (!season) return null;
-    return `${STAGIONI[season] || season}${year ? ' ' + year : ''}`;
+    const stagioni = i18n().stagioni;
+    return `${stagioni[season] || season}${year ? ' ' + year : ''}`;
+}
+
+// Helper: esegue una singola query verso AniList e restituisce l'array media
+async function fetchAnimeList(query, perPage) {
+    const res  = await fetch('https://graphql.anilist.co', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body:    JSON.stringify({ query: ANILIST_SEARCH, variables: { search: query, perPage } })
+    });
+    const json = await res.json();
+    return (json.data?.Page?.media || []).filter(a => a?.id);
+}
+
+// Helper: cerca su Jikan (wrapper MyAnimeList) — fa matching a livello di carattere,
+// quindi "frier" → "Frieren", "narut" → "Naruto". Mappa il risultato nel
+// formato AniList che il resto del codice si aspetta, con id="jk_MALID".
+const JIKAN_STATUS_MAP = {
+    'Finished Airing': 'FINISHED',
+    'Currently Airing': 'RELEASING',
+    'Not yet aired': 'NOT_YET_RELEASED',
+};
+async function fetchAnimeJikan(query, limite = 10) {
+    try {
+        const url = `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(query)}&limit=${limite}&order_by=popularity&sort=asc&sfw`;
+        const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+        if (!res.ok) return [];
+        const json = await res.json();
+        return (json.data || []).filter(a => a?.mal_id).map(a => ({
+            id:          `jk_${a.mal_id}`,            // ID stringa → nessun conflitto con AniList
+            title: {
+                romaji:  a.title        || 'Titolo sconosciuto',
+                english: a.title_english || a.title || 'Titolo sconosciuto',
+            },
+            coverImage: {
+                large:      a.images?.jpg?.large_image_url || a.images?.jpg?.image_url || '',
+                extraLarge: a.images?.jpg?.large_image_url || a.images?.jpg?.image_url || '',
+            },
+            episodes:     a.episodes   || null,
+            status:       JIKAN_STATUS_MAP[a.status] || null,
+            description:  a.synopsis   || '',
+            genres:       (a.genres || []).map(g => g.name),
+            averageScore: a.score      ? Math.round(a.score * 10) : null,  // 0-10 → 0-100
+            popularity:   a.popularity ? (200000 - a.popularity * 20) : 0,  // rank → score (invertito)
+            startDate:    { year: a.year || null },
+            season:       a.season     ? a.season.toUpperCase() : null,
+            seasonYear:   a.year       || null,
+            _source:      'jikan',
+        }));
+    } catch {
+        return [];
+    }
 }
 
 async function cercaAnime() {
     const testo = searchInput.value.trim();
     if (!testo) return;
     searchResults.classList.remove('nascosto');
-    searchResults.innerHTML = '<p class="search-messaggio">⏳ Ricerca in corso...</p>';
+    searchResults.innerHTML = `<p class="search-messaggio">${i18n().ricercaInCorso}</p>`;
     searchBtn.disabled = true;
+
     try {
-        const res  = await fetch('https://graphql.anilist.co', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ query: ANILIST_SEARCH, variables: { search: testo, perPage: 30 } })
+        // ══════════════════════════════════════════════════════════════
+        // FASE 1 — AniList e Jikan in parallelo
+        //
+        // AniList: più query con lunghezze decrescenti (term, term-1, term-2)
+        // Jikan:   matching carattere-per-carattere → trova "frier"→Frieren
+        // ══════════════════════════════════════════════════════════════
+        const termini = [testo];
+        if (testo.length >= 4) termini.push(testo.slice(0, -1));
+        if (testo.length >= 5) termini.push(testo.slice(0, -2));
+        const limiti = [20, 12, 10];
+
+        const [risultatiAnilist, risultatiJikan] = await Promise.all([
+            Promise.all(termini.map((t, i) => fetchAnimeList(t, limiti[i] || 10))),
+            fetchAnimeJikan(testo, 5),
+        ]);
+
+        // Merge risultati AniList (dedup per ID)
+        const idVisti = new Set();
+        const lista   = [];
+        risultatiAnilist.flat().forEach(a => {
+            if (a?.id && !idVisti.has(a.id)) { idVisti.add(a.id); lista.push(a); }
         });
-        const json  = await res.json();
-        const lista = json.data?.Page?.media;
-        if (!lista || lista.length === 0) { searchResults.innerHTML = '<p class="search-messaggio">Nessun anime trovato.</p>'; return; }
+
+        // ══════════════════════════════════════════════════════════════
+        // FASE 2 — Per i risultati Jikan non presenti in AniList,
+        //          ri-cerchiamo il titolo su AniList per ottenere
+        //          l'ID AniList corretto.
+        //
+        // In questo modo TUTTI i risultati finali hanno ID AniList:
+        // nessuna confusione, trovaLista funziona sempre, nessun bridge
+        // al momento del salvataggio, nessun duplicato possibile.
+        // ══════════════════════════════════════════════════════════════
+        const normalizza = s => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const titoliAnilist = new Set(lista.map(a => normalizza(a.title?.romaji)));
+
+        // Filtra i top risultati Jikan che AniList non ha trovato
+        const jikanNuovi = risultatiJikan.filter(
+            j => !titoliAnilist.has(normalizza(j.title?.romaji))
+        ).slice(0, 3);  // max 3 lookup extra
+
+        if (jikanNuovi.length > 0) {
+            // Recupera la versione AniList di ciascun titolo Jikan (parallelo)
+            const versioni = await Promise.all(
+                jikanNuovi.map(j => fetchAnimeList(j.title.romaji, 1))
+            );
+            versioni.forEach(res => {
+                const a = res[0];
+                if (a?.id && !idVisti.has(a.id)) { idVisti.add(a.id); lista.push(a); }
+            });
+        }
+
+        if (lista.length === 0) {
+            searchResults.innerHTML = `<p class="search-messaggio">${i18n().nessunoRisultato}</p>`;
+            return;
+        }
+
+        // ── Sort intelligente lato client ─────────────────────────────
+        // Priorità:
+        //   a) Il titolo CONTIENE la stringa cercata
+        //      ("naruto".includes("narut") → true → Naruto viene prima)
+        //   b) A parità, ordina per popolarità
+        //      → i titoli famosi salgono in cima
+        const q = testo.toLowerCase();
+        lista.sort((a, b) => {
+            const aRom = (a.title?.romaji  || '').toLowerCase();
+            const bRom = (b.title?.romaji  || '').toLowerCase();
+            const aEng = (a.title?.english || '').toLowerCase();
+            const bEng = (b.title?.english || '').toLowerCase();
+            // 1) Il titolo (romaji O inglese) contiene la stringa cercata?
+            const aHas = (aRom.includes(q) || aEng.includes(q)) ? 1 : 0;
+            const bHas = (bRom.includes(q) || bEng.includes(q)) ? 1 : 0;
+            if (aHas !== bHas) return bHas - aHas;
+            // 2) A parità → ordina per popolarità (i più famosi prima)
+            return (b.popularity || 0) - (a.popularity || 0);
+        });
+
         risultatiCache = {};
         lista.forEach(a => { risultatiCache[a.id] = a; });
         mostraRisultati(lista, testo);
-    } catch { searchResults.innerHTML = '<p class="search-messaggio">❌ Errore di rete. Riprova.</p>'; }
-    finally   { searchBtn.disabled = false; }
+
+    } catch {
+        searchResults.innerHTML = `<p class="search-messaggio">${i18n().erroreRicerca}</p>`;
+    } finally {
+        searchBtn.disabled = false;
+    }
 }
 
 function mostraRisultati(lista, query) {
     let html = `
         <div class="search-results-header">
-            <p class="search-titolo">Risultati per "${query}" <span class="search-count">(${lista.length})</span></p>
+            <p class="search-titolo">${i18n().risultatiPer} "${query}" <span class="search-count">(${lista.length})</span></p>
             <button class="search-chiudi-btn" title="Chiudi risultati">✕</button>
         </div>
         <div class="risultati-grid">`;
@@ -695,7 +993,7 @@ function mostraRisultati(lista, query) {
                     <h3 class="titolo-en">${titoloEn}</h3>
                 </div>
                 <button class="btn-aggiungi ${gia ? 'aggiunto' : ''}" data-id="${anime.id}" ${gia ? 'disabled' : ''}>
-                    ${gia ? '✓ Aggiunto' : '+ Aggiungi'}
+                    ${gia ? i18n().aggiunto : i18n().btnAggiungi}
                 </button>
             </div>`;
     });
@@ -735,14 +1033,16 @@ searchResults.addEventListener('click', function(e) {
     }
     // Tasto "+ Aggiungi": apre il picker liste
     if (e.target.classList.contains('btn-aggiungi') && !e.target.disabled) {
-        const raw = risultatiCache[parseInt(e.target.dataset.id)];
+        // NOTA: dataset.id è sempre una stringa; non usare parseInt perché
+        // i risultati Jikan hanno ID del tipo "jk_12345" (non numerici).
+        const raw = risultatiCache[e.target.dataset.id];
         if (raw) apriModal(buildAnimeObjFromRaw(raw));
         return;
     }
     // Click sulla card (non sul bottone) → apri anteprima
     const card = e.target.closest('.anime-card[data-id]');
     if (card && !e.target.closest('button')) {
-        const raw = risultatiCache[parseInt(card.dataset.id)];
+        const raw = risultatiCache[card.dataset.id];
         if (raw) apriAnteprima(buildAnimeObjFromRaw(raw));
     }
 });
@@ -771,7 +1071,7 @@ query ($perPage: Int) {
 
 async function caricaTrending() {
     const inner = document.getElementById('carosello-inner');
-    inner.innerHTML = '<div class="carosello-loading">⏳ Caricamento...</div>';
+    inner.innerHTML = `<div class="carosello-loading">${i18n().caricamento}</div>`;
     try {
         const res  = await fetch('https://graphql.anilist.co', {
             method: 'POST',
@@ -780,12 +1080,12 @@ async function caricaTrending() {
         });
         const json  = await res.json();
         const lista = json.data?.Page?.media;
-        if (!lista || lista.length === 0) { inner.innerHTML = '<div class="carosello-loading">Nessun anime trovato.</div>'; return; }
+        if (!lista || lista.length === 0) { inner.innerHTML = `<div class="carosello-loading">${i18n().nessunoTrending}</div>`; return; }
         trendingAnime = lista;
         mostraSlide(0);
         avviaCaroselloTimer();
     } catch {
-        inner.innerHTML = '<div class="carosello-loading">❌ Errore di rete.</div>';
+        inner.innerHTML = `<div class="carosello-loading">${i18n().erroreRete}</div>`;
     }
 }
 
@@ -803,7 +1103,7 @@ function mostraSlide(index) {
     const statsHtml = [
         a.averageScore ? `⭐ ${Math.round(a.averageScore) / 10}` : null,
         a.season ? formattaStagione(a.season, a.seasonYear) : null,
-        a.status && STATUS_IT[a.status] ? STATUS_IT[a.status] : null,
+        a.status && i18n().statusAnime[a.status] ? i18n().statusAnime[a.status] : null,
     ].filter(Boolean).map(s => `<span class="carosello-stat">${s}</span>`).join('');
 
     const generiHtml = (a.genres || []).slice(0, 3)
@@ -821,7 +1121,7 @@ function mostraSlide(index) {
                     <div class="carosello-generi">${generiHtml}</div>
                     <button class="carosello-btn-aggiungi${gia ? ' aggiunto' : ''}"
                         data-id="${a.id}" ${gia ? 'disabled' : ''}>
-                        ${gia ? '✓ Nella tua lista' : '+ Aggiungi'}
+                        ${gia ? i18n().nellaTuaLista : i18n().btnAggiungi}
                     </button>
                 </div>
             </div>
@@ -968,7 +1268,7 @@ function apriDettaglio(id) {
 
     const partiStato = [];
     if (anime.episodiTotali) partiStato.push(`📺 ${anime.episodiTotali} ep.`);
-    if (anime.statoAniList && STATUS_IT[anime.statoAniList]) partiStato.push(STATUS_IT[anime.statoAniList]);
+    if (anime.statoAniList && i18n().statusAnime[anime.statoAniList]) partiStato.push(i18n().statusAnime[anime.statoAniList]);
     document.getElementById('dettaglio-stato-anime').textContent = partiStato.join(' · ');
 
     const badgeEl = document.getElementById('dettaglio-lista-corrente');
@@ -977,7 +1277,8 @@ function apriDettaglio(id) {
 
     document.getElementById('dettaglio-generi-lista').innerHTML =
         (anime.generi || []).map(g => `<span class="dettaglio-genere-chip ${g === 'Isekai' ? 'isekai' : ''}">${g}</span>`).join('');
-    document.getElementById('dettaglio-trama').textContent = anime.trama || 'Nessuna trama disponibile.';
+    document.getElementById('dettaglio-trama').textContent = anime.trama || i18n().nessunaTramaDisp;
+    document.getElementById('dettaglio-trama-nota').textContent = i18n().tramaNotaLingua;
 
     const input = document.getElementById('dettaglio-ep-input');
     input.value = anime.episodio || 0;
@@ -1019,13 +1320,14 @@ document.getElementById('dettaglio-ep-salva').addEventListener('click', function
     anime.episodio = nuovoEp;
     scriviDati(dati);
     renderizzaSezione(lista);
-    mostraToast('✅ Episodio aggiornato!');
+    mostraToast(i18n().episodioAggiornato);
     if (maxEp && nuovoEp >= maxEp) { chiudiDettaglio(); setTimeout(() => completaAnime(animeId, lista), 400); }
 });
 document.getElementById('dettaglio-sposta').addEventListener('click', function() {
     if (!animeDettaglio) return;
+    const anime = animeDettaglio; // salva ref prima che chiudiDettaglio() setti null
     chiudiDettaglio();
-    apriModal(animeDettaglio);
+    apriModal(anime);
 });
 
 
@@ -1048,7 +1350,7 @@ function apriAnteprima(anime) {
     document.getElementById('anteprima-anno').textContent  = anime.stagione || (anime.anno ? `📅 ${anime.anno}` : '');
     const partiStato = [];
     if (anime.episodiTotali) partiStato.push(`📺 ${anime.episodiTotali} ep.`);
-    if (anime.statoAniList && STATUS_IT[anime.statoAniList]) partiStato.push(STATUS_IT[anime.statoAniList]);
+    if (anime.statoAniList && i18n().statusAnime[anime.statoAniList]) partiStato.push(i18n().statusAnime[anime.statoAniList]);
     document.getElementById('anteprima-stato').textContent = partiStato.join(' · ');
 
     // Generi
@@ -1058,14 +1360,15 @@ function apriAnteprima(anime) {
         ).join('');
 
     // Trama
-    document.getElementById('anteprima-trama').textContent = anime.trama || 'Nessuna trama disponibile.';
+    document.getElementById('anteprima-trama').textContent = anime.trama || i18n().nessunaTramaDisp;
+    document.getElementById('anteprima-trama-nota').textContent = i18n().tramaNotaLingua;
 
     // Badge "già in lista"
     const listaAttuale = trovaLista(anime.id);
     const badgeEl      = document.getElementById('anteprima-lista-badge');
     if (listaAttuale) {
         const listaDef = getListe().find(l => l.id === listaAttuale);
-        badgeEl.textContent = `${listaDef?.icona || ''} Già in "${listaDef?.nome || listaAttuale}"`;
+        badgeEl.textContent = `${listaDef?.icona || ''} ${i18n().giaIn} "${listaDef?.nome || listaAttuale}"`;
         badgeEl.classList.remove('nascosto');
     } else {
         badgeEl.textContent = '';
@@ -1101,15 +1404,16 @@ function aggiornaAnteprimaListe() {
 
 function salvaAnimeDaAnteprima(listaId) {
     if (!animeAnteprima) return;
-    // Usa il flusso esistente impostando animeCorrente
+    // Tutti i risultati di ricerca hanno già ID AniList (fase 2 di cercaAnime),
+    // quindi salviamo direttamente senza nessun bridge o conversione.
     animeCorrente = { ...animeAnteprima };
-    salvaAnime(listaId); // salva + chiude #modal-overlay (che non è aperto, inoffensivo)
+    salvaAnime(listaId);
 
     const listaDef = getListe().find(l => l.id === listaId);
     const nome     = document.body.classList.contains('lingua-en')
         ? (animeAnteprima.titolo_en || animeAnteprima.titolo)
         : animeAnteprima.titolo;
-    mostraToast(`✅ "${nome}" → ${listaDef?.icona || ''} ${listaDef?.nome || listaId}!`);
+    mostraToast(i18n().animeSalvato(nome, listaDef?.icona || '', listaDef?.nome || listaId));
     chiudiAnteprima();
 }
 
@@ -1132,8 +1436,8 @@ function rimuoviLista(listaId) {
     if (!lista || !lista.removibile) return;
     const n   = (leggiDati()[listaId] || []).length;
     const msg = n > 0
-        ? `La lista "${lista.icona} ${lista.nome}" contiene ${n} anime.\n\nRimuovendo la lista perderai tutti gli anime in essa.\n\nVuoi procedere?`
-        : `Vuoi rimuovere la lista "${lista.icona} ${lista.nome}"?`;
+        ? i18n().confermaRimuoviConAnime(`${lista.icona} ${lista.nome}`, n)
+        : i18n().confermaRimuoviVuota(`${lista.icona} ${lista.nome}`);
     if (!confirm(msg)) return;
 
     const tutto = leggiTutto();
@@ -1147,7 +1451,7 @@ function rimuoviLista(listaId) {
         ? (getListe()[0]?.id || 'home')
         : vistaCorrente;
     navigaA(nuovaVista);
-    mostraToast('🗑 Lista rimossa.');
+    mostraToast(i18n().listaRimossa);
 }
 
 
@@ -1164,8 +1468,8 @@ function apriModalNuovaLista() {
     modalListaId     = null;
     iconaSelezionata = ICONE_DISPONIBILI[0];
     document.getElementById('nuova-lista-nome').value = '';
-    document.querySelector('.nuova-lista-titolo').textContent = 'Nuova lista';
-    document.getElementById('nuova-lista-salva').textContent  = '✓ Crea lista';
+    document.querySelector('.nuova-lista-titolo').textContent = i18n().nuovaListaTitolo;
+    document.getElementById('nuova-lista-salva').textContent  = i18n().creaListaBtn;
     renderizzaIconePicker();
     document.getElementById('modal-nuova-lista').classList.remove('nascosto');
     setTimeout(() => document.getElementById('nuova-lista-nome').focus(), 150);
@@ -1178,8 +1482,8 @@ function apriModalModificaLista(listaId) {
     modalListaId     = listaId;
     iconaSelezionata = lista.icona;
     document.getElementById('nuova-lista-nome').value = lista.nome;
-    document.querySelector('.nuova-lista-titolo').textContent = 'Modifica lista';
-    document.getElementById('nuova-lista-salva').textContent  = '✓ Salva modifiche';
+    document.querySelector('.nuova-lista-titolo').textContent = i18n().modificaListaTitolo;
+    document.getElementById('nuova-lista-salva').textContent  = i18n().salvaModificheBtn;
     renderizzaIconePicker();
     chiudiSidebar();
     document.getElementById('modal-nuova-lista').classList.remove('nascosto');
@@ -1207,7 +1511,7 @@ document.getElementById('nuova-lista-icone').addEventListener('click', function(
 
 document.getElementById('nuova-lista-salva').addEventListener('click', function() {
     const nome = document.getElementById('nuova-lista-nome').value.trim();
-    if (!nome) { mostraToast('⚠️ Inserisci un nome per la lista!'); return; }
+    if (!nome) { mostraToast(i18n().nomeListaObbligatorio); return; }
 
     if (modalListaMode === 'modifica') {
         // ── Modifica lista esistente ──────────────────────────────
@@ -1221,7 +1525,7 @@ document.getElementById('nuova-lista-salva').addEventListener('click', function(
         generaTabs();
         aggiornaSidebarListe();
         if (vistaCorrente !== 'home') renderizzaTutte();
-        mostraToast(`✅ Lista aggiornata!`);
+        mostraToast(i18n().listaAggiornata);
     } else {
         // ── Crea nuova lista ──────────────────────────────────────
         const id         = 'lista_' + Date.now();
@@ -1233,7 +1537,7 @@ document.getElementById('nuova-lista-salva').addEventListener('click', function(
         chiudiModalNuovaLista();
         generaTabs();
         navigaA(id);
-        mostraToast(`✅ Lista "${iconaSelezionata} ${nome}" creata!`);
+        mostraToast(i18n().listaCreata(iconaSelezionata, nome));
     }
 });
 
@@ -1248,7 +1552,7 @@ document.getElementById('nuova-lista-nome').addEventListener('keydown', e => {
 async function esportaDati() {
     const tutto  = leggiTutto();
     const totale = Object.values(tutto.anime || {}).reduce((acc, arr) => acc + (arr?.length || 0), 0);
-    if (totale === 0) { mostraToast('⚠️ Non hai ancora anime salvati!'); return; }
+    if (totale === 0) { mostraToast(i18n().nessunAnimeSalvato); return; }
 
     const json     = JSON.stringify(tutto, null, 2);
     const oggi     = new Date().toISOString().split('T')[0];
@@ -1259,13 +1563,13 @@ async function esportaDati() {
         try {
             const handle = await window.showSaveFilePicker({ suggestedName: nomeFile, types: [{ description: 'JSON Backup', accept: { 'application/json': ['.json'] } }] });
             const w = await handle.createWritable(); await w.write(blob); await w.close();
-            mostraToast(`📦 Esportati ${totale} anime!`); return;
+            mostraToast(i18n().esportati(totale)); return;
         } catch (err) { if (err.name === 'AbortError') return; }
     }
     if (navigator.canShare) {
         const file = new File([blob], nomeFile, { type: 'application/json' });
         if (navigator.canShare({ files: [file] })) {
-            try { await navigator.share({ files: [file], title: 'Anime Tracker Backup' }); mostraToast(`📦 Esportati ${totale} anime!`); return; }
+            try { await navigator.share({ files: [file], title: 'Anime Tracker Backup' }); mostraToast(i18n().esportati(totale)); return; }
             catch (err) { if (err.name === 'AbortError') return; }
         }
     }
@@ -1274,7 +1578,7 @@ async function esportaDati() {
     a.href = url; a.download = nomeFile; a.style.display = 'none';
     document.body.appendChild(a); a.click();
     setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
-    mostraToast(`📦 Esportati ${totale} anime!`);
+    mostraToast(i18n().esportati(totale));
 }
 
 function importaDati(file) {
@@ -1290,15 +1594,15 @@ function importaDati(file) {
                 totale  = Object.values(dati.anime).reduce((acc, arr) => acc + (arr?.length || 0), 0);
             } else if (Array.isArray(dati['completati'])) {
                 totale = (dati['in-corso']?.length || 0) + (dati['da-vedere']?.length || 0) + (dati['completati']?.length || 0);
-            } else { mostraToast('❌ File non valido: struttura non riconosciuta.'); return; }
-            if (!confirm(`Trovati ${totale} anime nel file.\n\n⚠️ I dati attuali verranno sostituiti.\n\nVuoi procedere?`)) return;
+            } else { mostraToast(i18n().erroreFileInvalido); return; }
+            if (!confirm(i18n().confermaImporta(totale))) return;
             if (isNuovo) scriviTutto(dati); else migraVecchioFormato(dati);
             // Ripristina lingua dal backup
             const linguaImportata = dati.settings?.lingua;
             if (linguaImportata === 'en') document.body.classList.add('lingua-en');
             else document.body.classList.remove('lingua-en');
-            generaTabs(); navigaA('home'); mostraToast(`✅ Importati ${totale} anime!`);
-        } catch { mostraToast('❌ Errore: file non leggibile o corrotto.'); }
+            generaTabs(); navigaA('home'); mostraToast(i18n().importati(totale));
+        } catch { mostraToast(i18n().erroreFileLeggibile); }
     };
     reader.readAsText(file);
 }
@@ -1312,11 +1616,14 @@ document.getElementById('import-input').addEventListener('change', function(e) {
 // =============================================
 leggiTutto();           // migrazione se necessario
 
-// Ripristina preferenza lingua
+// Ripristina preferenza lingua titoli
 if (leggiTutto().settings.lingua === 'en') document.body.classList.add('lingua-en');
 
 generaTabs();           // genera DOM tabs e sezioni
 navigaA(ripristinaNavState()); // ripristina ultima vista (o home)
+
+// Applica lingua interfaccia (i18n)
+applicaLingua();
 
 
 // =============================================

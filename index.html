@@ -19,7 +19,7 @@
     <!-- HEADER — cliccabile → torna alla home -->
     <header id="main-header" title="Torna alla home">
         <button id="btn-menu" class="btn-hamburger" title="Apri menu">☰</button>
-        <h1>🎌 Anime Tracker</h1>
+        <h1>Anime Tracker</h1>
     </header>
 
     <!-- OVERLAY sidebar -->
@@ -28,35 +28,41 @@
     <!-- SIDEBAR -->
     <aside id="sidebar" class="sidebar">
         <div class="sidebar-header">
-            <span class="sidebar-titolo">Menu</span>
+            <span class="sidebar-titolo" data-i18n="menu">Menu</span>
             <button id="btn-chiudi-sidebar" class="btn-chiudi-sidebar">✕</button>
         </div>
 
         <div class="sidebar-sezione">
-            <p class="sidebar-label">Lingua titoli</p>
+            <p class="sidebar-label" data-i18n="impostazioni">Impostazioni</p>
+            <p class="toggle-riga-label" data-i18n="linguaTitoli">Lingua titoli</p>
             <button id="toggle-lingua" class="toggle-lingua">
                 <span class="lingua-label orig">JP</span>
+                <span class="lingua-label en">EN</span>
+            </button>
+            <p class="toggle-riga-label" data-i18n="linguaApp">Lingua app</p>
+            <button id="toggle-lingua-app" class="toggle-lingua toggle-lingua-app">
+                <span class="lingua-label orig">IT</span>
                 <span class="lingua-label en">EN</span>
             </button>
         </div>
 
         <!-- NAVIGAZIONE -->
         <div class="sidebar-sezione">
-            <p class="sidebar-label">Navigazione</p>
-            <button id="btn-home-sidebar" class="sidebar-nav-btn active">🏠 Home</button>
+            <p class="sidebar-label" data-i18n="navigazione">Navigazione</p>
+            <button id="btn-home-sidebar" class="sidebar-nav-btn active" data-i18n="homeBtn">🏠 Home</button>
         </div>
 
         <!-- LE MIE LISTE -->
         <div class="sidebar-sezione">
-            <p class="sidebar-label">Le mie liste</p>
+            <p class="sidebar-label" data-i18n="leMieListe">Le mie liste</p>
             <div id="sidebar-liste-gestione"></div>
-            <button id="btn-nuova-lista" class="sidebar-btn sidebar-btn-add">➕ Nuova lista</button>
+            <button id="btn-nuova-lista" class="sidebar-btn sidebar-btn-add" data-i18n="nuovaListaBtn">➕ Nuova lista</button>
         </div>
 
         <div class="sidebar-sezione">
-            <p class="sidebar-label">Dati</p>
-            <button id="btn-esporta" class="sidebar-btn">📤 Esporta dati</button>
-            <label for="import-input" class="sidebar-btn">📥 Importa dati</label>
+            <p class="sidebar-label" data-i18n="dati">Dati</p>
+            <button id="btn-esporta" class="sidebar-btn" data-i18n="esportaDatiBtn">📤 Esporta dati</button>
+            <label for="import-input" class="sidebar-btn" data-i18n="importaDatiBtn">📥 Importa dati</label>
             <input type="file" id="import-input" accept=".json" style="display:none">
         </div>
     </aside>
@@ -75,15 +81,15 @@
         <!-- Barra di ricerca -->
         <div class="search-container">
             <div class="search-bar">
-                <input type="text" id="search-input" placeholder="Cerca un anime da aggiungere..." autocomplete="off">
-                <button id="search-btn">🔍 Cerca</button>
+                <input type="text" id="search-input" placeholder="Cerca un anime da aggiungere..." autocomplete="off" data-i18n-placeholder="searchPlaceholder">
+                <button id="search-btn" data-i18n="searchBtnTesto">🔍 Cerca</button>
             </div>
             <div id="search-results" class="search-results nascosto"></div>
         </div>
 
         <!-- Carosello anime del momento -->
         <div class="trending-section">
-            <p class="trending-label">🔥 Anime del momento</p>
+            <p class="trending-label" data-i18n="animeMomento">🔥 Anime del momento</p>
             <div id="carosello" class="carosello">
                 <!-- Contenuto generato da JS -->
                 <div id="carosello-inner" class="carosello-inner">
@@ -108,10 +114,8 @@
         <!-- Barra filtri -->
         <div class="filtri-container">
             <div class="filtri-row">
-                <input type="text" id="filtro-testo" placeholder="🔎 Cerca nei tuoi anime...">
-                <button id="btn-toggle-filtri" class="btn-toggle-filtri" title="Mostra/nascondi filtri genere">
-                    🏷 Filtri
-                </button>
+                <input type="text" id="filtro-testo" placeholder="🔎 Cerca nei tuoi anime..." data-i18n-placeholder="filtroPlaceholder">
+                <button id="btn-toggle-filtri" class="btn-toggle-filtri" title="Mostra/nascondi filtri genere" data-i18n="filtriBtn">🏷 Filtri</button>
             </div>
             <div id="filtro-generi" class="generi-chips nascosto"></div>
         </div>
@@ -133,7 +137,7 @@
                     <p id="modal-episodi"></p>
                 </div>
             </div>
-            <p class="modal-domanda">Dove vuoi aggiungere questo anime?</p>
+            <p class="modal-domanda" data-i18n="doveAggiungere">Dove vuoi aggiungere questo anime?</p>
             <div id="modal-opzioni-lista" class="modal-opzioni"></div>
         </div>
     </div>
@@ -158,21 +162,22 @@
                 </div>
             </div>
 
+            <p id="dettaglio-trama-nota" class="trama-nota-lingua"></p>
             <p id="dettaglio-trama" class="dettaglio-trama"></p>
 
             <div id="dettaglio-ep-section">
-                <p class="modal-domanda">Vai all'episodio:</p>
+                <p class="modal-domanda" data-i18n="vaiEpisodio">Vai all'episodio:</p>
                 <div class="dettaglio-ep-row">
                     <button id="dettaglio-ep-meno" class="ep-btn">−</button>
                     <input type="number" id="dettaglio-ep-input" min="0" class="dettaglio-ep-input">
                     <span id="dettaglio-ep-totale" class="ep-totale"></span>
                     <button id="dettaglio-ep-piu" class="ep-btn">+</button>
-                    <button id="dettaglio-ep-salva" class="btn-salva-ep">Salva</button>
+                    <button id="dettaglio-ep-salva" class="btn-salva-ep" data-i18n="salva">Salva</button>
                 </div>
             </div>
 
             <div class="dettaglio-footer">
-                <button id="dettaglio-sposta" class="btn-sposta-dettaglio">✏️ Sposta lista</button>
+                <button id="dettaglio-sposta" class="btn-sposta-dettaglio" data-i18n="spostaLista">✏️ Sposta lista</button>
             </div>
         </div>
     </div>
@@ -196,12 +201,13 @@
                 </div>
             </div>
 
+            <p id="anteprima-trama-nota" class="trama-nota-lingua"></p>
             <p id="anteprima-trama" class="dettaglio-trama"></p>
 
             <!-- Badge visibile solo se l'anime è già in una lista -->
             <div id="anteprima-lista-badge" class="anteprima-lista-badge nascosto"></div>
 
-            <p class="modal-domanda">Aggiungi a una lista:</p>
+            <p class="modal-domanda" data-i18n="aggiungiALista">Aggiungi a una lista:</p>
             <div id="anteprima-opzioni-lista" class="modal-opzioni"></div>
         </div>
     </div>
@@ -210,13 +216,13 @@
     <div id="modal-nuova-lista" class="modal-overlay nascosto">
         <div class="modal">
             <button id="nuova-lista-chiudi" class="modal-chiudi">✕</button>
-            <h3 class="nuova-lista-titolo">Nuova lista</h3>
-            <p class="modal-domanda">Nome</p>
+            <h3 class="nuova-lista-titolo" data-i18n="nuovaListaTitolo">Nuova lista</h3>
+            <p class="modal-domanda" data-i18n="nomeLabel">Nome</p>
             <input type="text" id="nuova-lista-nome" class="input-lista-nome"
-                   placeholder="Es. Preferiti, Estate 2024..." maxlength="30">
-            <p class="modal-domanda" style="margin-top:16px;">Icona</p>
+                   placeholder="Es. Preferiti, Estate 2024..." maxlength="30" data-i18n-placeholder="listaNomePlaceholder">
+            <p class="modal-domanda" style="margin-top:16px;" data-i18n="iconaLabel">Icona</p>
             <div id="nuova-lista-icone" class="icone-picker"></div>
-            <button id="nuova-lista-salva" class="btn-lista-salva">✓ Crea lista</button>
+            <button id="nuova-lista-salva" class="btn-lista-salva" data-i18n="creaListaBtn">✓ Crea lista</button>
         </div>
     </div>
 

@@ -1,192 +1,51 @@
-# 🎌 Anime Tracker
+# Anime Tracker
 
-> *Track what you watch. Never lose your place again.*
-
-A clean, fast, installable Progressive Web App to manage your anime watchlist — built from scratch with vanilla HTML, CSS and JavaScript, powered by the [AniList API](https://AniList.moe/) (MyAnimeList data).
-
-Works on **desktop and Android** as a native-feeling app, with full offline support once installed.
+Tieni traccia di tutto quello che guardi, hai guardato, o hai abbandonato a metà con senso di colpa.
 
 ---
 
-## ✨ Features
+## Cos'è
 
-### 📋 Three-List System
-Organize every anime into exactly the right bucket:
-- **▶ In corso** — currently watching, with per-episode progress tracking
-- **📋 Da vedere** — backlog, with three priority levels (alta / media / bassa)
-- **✅ Completati** — finished, dropped, or on hold
+Anime Tracker è una piccola app web pensata per chi segue più serie contemporaneamente e vuole smettere di rispondere "aspetta, a che episodio ero?" ogni volta che riapre Crunchyroll.
 
-### 📖 Anime Detail Panel
-Tap any cover to open a full detail sheet:
-- Cover image, original & English title
-- Synopsis, score, year, total episodes
-- Full genre & theme tags (including **Isekai** 🔴)
-- Direct episode jump input — no more tapping the counter 26 times
-
-### 🌐 Dual Language Toggle
-Switch all titles between **Japanese (romanized)** and **English** instantly with the JP/EN button in the header. The preference applies everywhere — search results, lists, detail panel.
-
-### 🏷️ Genre Filtering
-Every saved anime carries its genre and theme tags from MyAnimeList (Action, Isekai, Shounen, Slice of Life…).
-Filter the active list by genre with one tap on the chip bar above the grid.
-
-### 🔎 Search Within Your Lists
-The filter bar lets you search across your saved anime by title in real time — works in both JP and EN.
-
-### 🔄 Move Between Lists
-The ✏️ button on every card re-opens the add modal so you can move an anime to any list in two taps. Episode progress is preserved when moving back to *In corso*.
-
-### ⏱️ Episode Cap & Auto-Complete
-The episode counter never goes past the total. When you watch the last episode, the anime **automatically moves to Completati** with a celebratory toast notification. 🎉
-
-### 💾 Persistent Storage
-All data is saved in `localStorage` — your lists survive browser restarts, tab closures, and phone reboots. No account, no server, no cloud required.
-
-### 📱 Progressive Web App (PWA)
-- Installable on Android via Chrome ("Add to Home Screen")
-- Installable on desktop via Chrome/Edge
-- Full offline support after first load (service worker caches all app files)
-- Standalone display — no browser UI, feels like a native app
-- Themed status bar on Android (`#e94560`)
+Funziona direttamente nel browser, non richiede account, non raccoglie dati, non manda notifiche indesiderate. Salva tutto in locale sul tuo dispositivo — e basta.
 
 ---
 
-## 🛠️ Tech Stack
+## Cosa puoi fare
 
-| Layer | Technology |
-|---|---|
-| Structure | HTML5 |
-| Styling | CSS3 (custom properties, grid, flexbox, responsive) |
-| Logic | Vanilla JavaScript (ES6+, async/await, event delegation) |
-| Data | `localStorage` (JSON) |
-| Anime data | AniList — free, no key required |
-| Offline | Service Worker (cache-first for app files, network-first for API) |
-| Install | Web App Manifest |
+**Organizzare per liste.** Crei le liste che vuoi — "Sto guardando", "Completati", "Lista dei rimorsi" — con il nome e l'icona che preferisci. Puoi trascinare le liste per riordinarle e spostare gli anime da una all'altra in qualsiasi momento.
 
-No frameworks. No build tools. No dependencies. Just three files and a browser.
+**Cercare qualsiasi anime.** La ricerca funziona anche se non ricordi il titolo esatto. "Frier" trova Frieren, "narut" trova Naruto. I dati arrivano da AniList, con un fallback su MyAnimeList per i titoli più difficili da trovare.
+
+**Seguire gli episodi.** Per ogni anime puoi aggiornare l'episodio che stai guardando, con il contatore che mostra quanti te ne mancano alla fine. Quando arrivi all'ultimo episodio, l'app lo segna automaticamente come completato.
+
+**Scoprire cosa è in tendenza.** La home mostra un carosello degli anime più popolari del momento, aggiornato in tempo reale da AniList. Ottimo per trovare la prossima serie con cui perdere un weekend.
+
+**Esportare e importare.** Tutti i tuoi dati — anime, liste, impostazioni — si possono esportare in un file JSON e reimportare su un altro dispositivo. Nessun dato va perso se cambi browser o telefono.
 
 ---
 
-## 📁 Project Structure
+## Come si installa
 
-```
-anime-tracker/
-├── index.html          # App shell, modals, toast, PWA meta tags
-├── style.css           # All styles — dark theme, responsive grid, animations
-├── script.js           # All logic — API, localStorage, render, events, SW registration
-├── manifest.json       # PWA manifest (name, icons, theme color, display mode)
-├── service-worker.js   # Offline cache strategy
-├── icon-192.png        # App icon (Android home screen, PWA install)
-└── icon-512.png        # App icon (splash screen, high-DPI)
-```
+Anime Tracker è una **PWA** (Progressive Web App): significa che puoi installarla sul telefono o sul desktop come se fosse un'app normale, senza passare da nessuno store.
+
+Su mobile, apri la pagina nel browser e cerca l'opzione "Aggiungi alla schermata home" — su iOS è nell'icona di condivisione, su Android compare direttamente come banner o nel menu del browser. Su desktop, Chrome e Edge mostrano un'icona di installazione nella barra degli indirizzi.
+
+Una volta installata, funziona anche offline.
 
 ---
 
-## 🚀 Run Locally
+## Lingua
 
-No installation needed.
-
-1. Clone or download this repository
-2. Open the folder in [VS Code](https://code.visualstudio.com/)
-3. Install the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension
-4. Right-click `index.html` → **Open with Live Server**
-5. The app opens at `http://127.0.0.1:5500`
-
-> The Service Worker requires the page to be served via HTTP/HTTPS — opening `index.html` directly as a `file://` URL will skip offline caching.
+L'app supporta italiano e inglese, sia per l'interfaccia che per i titoli degli anime (giapponese originale o inglese). Le preferenze si cambiano dalla sidebar in qualsiasi momento e vengono salvate automaticamente.
 
 ---
 
-## 🌍 Deploy to GitHub Pages
+## Una nota sui dati
 
-This app is designed to be hosted as a static site. GitHub Pages is free and takes under 5 minutes.
-
-1. Fork or push this repository to your GitHub account
-2. Go to **Settings → Pages**
-3. Under **Source**, select **Deploy from a branch**
-4. Choose **main** branch, **/ (root)** folder → **Save**
-5. Wait ~2 minutes, then visit:
-
-```
-https://YOUR-USERNAME.github.io/anime-tracker
-```
-
-That's your permanent, HTTPS-secured, installable PWA URL. Share it with anyone.
+Niente server, niente database, niente abbonamenti. Tutto quello che salvi rimane nel localStorage del tuo browser. Se cancelli i dati del browser, perdi anche i tuoi anime — quindi ogni tanto esporta un backup, ci vuole un secondo.
 
 ---
 
-## 📲 Install on Android
-
-1. Open the GitHub Pages URL in **Chrome** on your Android device
-2. Wait for the page to finish loading
-3. Chrome shows a bottom banner: **"Add Anime Tracker to Home Screen"**
-   - Or: tap **⋮ → Install app**
-4. The app icon appears on your home screen
-5. Opening it launches in standalone mode — no browser chrome, full screen
-
-> On iOS/Safari: tap the **Share** button → **Add to Home Screen**
-
----
-
-## 📸 Screenshots
-
-| In corso | Da vedere | Dettaglio |
-|---|---|---|
-| Episode tracker with progress | Priority badges (alta/media/bassa) | Synopsis, genres, score, episode input |
-
----
-
-## 🗺️ How It Works
-
-### Data Flow
-
-```
-User searches → fetch() → AniList API → results cached in memory
-User taps "+ Aggiungi" → modal → choose list → saved to localStorage
-Page renders → reads localStorage → builds HTML cards via template literals
-```
-
-### Key Concepts Used
-
-- **`async/await` + `fetch()`** — non-blocking API calls
-- **Event delegation** — one listener on `<main>` handles all dynamic card buttons
-- **CSS custom properties** — one variable change recolors the entire app
-- **Service Worker** — intercepts network requests, serves from cache when offline
-- **Web App Manifest** — tells the browser how to install and display the app
-
----
-
-## 🔮 Possible Future Features
-
-- [ ] Star/rating system for completed anime
-- [ ] Sort cards by title, score, or date added
-- [ ] Import/export list as JSON (backup & restore)
-- [ ] Light theme toggle
-- [ ] Sync across devices via a free backend (e.g. Supabase, Firebase)
-- [ ] Notifications for new episode releases
-
----
-
-## 🧑‍💻 About This Project
-
-This app was built as a **learning project** — starting from zero with a blank HTML file and building up feature by feature:
-
-1. Static layout with hardcoded placeholder cards
-2. Real API search with AniList
-3. `localStorage` persistence
-4. Dynamic rendering and event delegation
-5. Genres, title toggle, filter system
-6. Detail modal with full anime info
-7. Episode cap and auto-completion
-8. PWA with service worker and manifest
-
-Every step introduced one new concept. By the end: a fully functional, installable app — built with nothing but the browser's native platform.
-
----
-
-## 📄 License
-
-MIT — do whatever you want with it.
-
----
-
-<p align="center">Made with ❤️ and too many late-night anime sessions</p>
+*Costruito con HTML, CSS e JavaScript puro. Nessuna dipendenza, nessun framework, nessun node_modules da 400MB.*

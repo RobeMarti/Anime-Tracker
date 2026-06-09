@@ -2,13 +2,13 @@
    VARIABILI
    ============================================= */
 :root {
-    --sfondo:           #0f0f1a;
-    --sfondo-card:      #1a1a2e;
-    --sfondo-tab:       #16213e;
-    --accento:          #e94560;
+    --sfondo:           #091a1a;
+    --sfondo-card:      #0f2424;
+    --sfondo-tab:       #153030;
+    --accento:          #1db896;
     --testo:            #eaeaea;
-    --testo-secondario: #888;
-    --bordo:            #2a2a4a;
+    --testo-secondario: #7ab5a8;
+    --bordo:            #1a3c3c;
 }
 
 /* =============================================
@@ -37,7 +37,7 @@ header {
     user-select: none;
     transition: background-color 0.2s;
 }
-header:hover { background-color: #1f1f35; }
+header:hover { background-color: #142c2c; }
 header:hover h1 { color: var(--accento); }
 
 header h1 {
@@ -150,8 +150,8 @@ header h1 {
     text-align: left;
     width: 100%;
 }
-.sidebar-nav-btn:hover { border-color: var(--accento); background-color: rgba(233,69,96,0.08); }
-.sidebar-nav-btn.active { border-color: var(--accento); background-color: rgba(233,69,96,0.12); color: var(--accento); }
+.sidebar-nav-btn:hover { border-color: var(--accento); background-color: rgba(29,184,150,0.08); }
+.sidebar-nav-btn.active { border-color: var(--accento); background-color: rgba(29,184,150,0.12); color: var(--accento); }
 
 /* Bottoni dentro la sidebar (esporta / importa) */
 .sidebar-btn {
@@ -171,7 +171,7 @@ header h1 {
 }
 .sidebar-btn:hover {
     border-color: var(--accento);
-    background-color: rgba(233, 69, 96, 0.08);
+    background-color: rgba(29, 184, 150, 0.08);
 }
 
 /* =============================================
@@ -201,9 +201,34 @@ header h1 {
 .toggle-lingua .orig { background-color: var(--accento); color: white; }
 .toggle-lingua .en   { color: var(--testo-secondario); }
 
-/* Quando body ha classe lingua-en: EN attivo */
-body.lingua-en .toggle-lingua .orig { background-color: transparent; color: var(--testo-secondario); }
-body.lingua-en .toggle-lingua .en   { background-color: var(--accento); color: white; }
+/* Quando body ha classe lingua-en: EN attivo — SOLO il toggle titoli, non quello dell'app */
+body.lingua-en .toggle-lingua:not(.toggle-lingua-app) .orig { background-color: transparent; color: var(--testo-secondario); }
+body.lingua-en .toggle-lingua:not(.toggle-lingua-app) .en   { background-color: var(--accento); color: white; }
+
+/* Toggle lingua app (IT / EN) — completamente indipendente da lingua titoli */
+.toggle-lingua-app .orig { background-color: var(--accento); color: white; }
+.toggle-lingua-app .en   { color: var(--testo-secondario); }
+body .toggle-lingua-app.app-en .orig { background-color: transparent; color: var(--testo-secondario); }
+body .toggle-lingua-app.app-en .en   { background-color: var(--accento); color: white; }
+
+/* Nota lingua trama — visibile solo se linguaApp è 'it' (vuota per 'en') */
+.trama-nota-lingua {
+    font-size: 0.72rem;
+    color: var(--testo-secondario);
+    opacity: 0.55;
+    margin: 0 0 4px;
+    min-height: 0;
+}
+.trama-nota-lingua:empty { display: none; }
+
+/* Label sopra ogni toggle nella sidebar */
+.toggle-riga-label {
+    font-size: 0.72rem;
+    color: var(--testo-secondario);
+    margin: 10px 0 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
 
 /* Nasconde/mostra i titoli in base alla lingua.
    Usiamo selettori specifici (h3.classe, h2.classe) per battere
@@ -387,7 +412,7 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
     flex-shrink: 0;
 }
 .btn-toggle-filtri:hover  { border-color: var(--accento); color: var(--testo); }
-.btn-toggle-filtri.active { border-color: var(--accento); color: var(--accento); background-color: rgba(233,69,96,0.08); }
+.btn-toggle-filtri.active { border-color: var(--accento); color: var(--accento); background-color: rgba(29,184,150,0.08); }
 
 #filtro-testo {
     width: 100%;
@@ -461,7 +486,7 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
 }
 .anime-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(233, 69, 96, 0.2);
+    box-shadow: 0 8px 20px rgba(29, 184, 150, 0.2);
 }
 
 .anime-card img {
@@ -515,7 +540,7 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
     border-radius: 10px;
     color: var(--testo-secondario);
 }
-.card-genere-chip.isekai { background-color: rgba(233,69,96,0.15); color: var(--accento); }
+.card-genere-chip.isekai { background-color: rgba(29,184,150,0.15); color: var(--accento); }
 
 /* =============================================
    TRACKER EPISODIO
@@ -596,7 +621,7 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
     border-radius: 6px;
     color: var(--testo-secondario);
 }
-.btn-sposta:hover  { border-color: var(--accento); color: var(--accento); background-color: rgba(233,69,96,0.08); }
+.btn-sposta:hover  { border-color: var(--accento); color: var(--accento); background-color: rgba(29,184,150,0.08); }
 .btn-rimuovi:hover { border-color: #dc3545; color: #dc3545; background-color: rgba(220,53,69,0.08); }
 
 /* =============================================
@@ -753,7 +778,7 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
     border-radius: 12px;
     color: var(--testo-secondario);
 }
-.dettaglio-genere-chip.isekai { background-color: rgba(233,69,96,0.2); color: var(--accento); }
+.dettaglio-genere-chip.isekai { background-color: rgba(29,184,150,0.2); color: var(--accento); }
 
 .dettaglio-trama {
     font-size: 0.85rem;
@@ -823,8 +848,8 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
    ============================================= */
 /* Lista item attiva (vista corrente) */
 .sidebar-lista-item.attiva {
-    background-color: rgba(233,69,96,0.08);
-    border: 1px solid rgba(233,69,96,0.3);
+    background-color: rgba(29,184,150,0.08);
+    border: 1px solid rgba(29,184,150,0.3);
     border-radius: 8px;
 }
 
@@ -905,7 +930,7 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
     color: var(--testo-secondario);
     transition: background-color 0.15s, color 0.15s;
 }
-.btn-modifica-lista:hover { color: var(--accento); background-color: rgba(233,69,96,0.1); }
+.btn-modifica-lista:hover { color: var(--accento); background-color: rgba(29,184,150,0.1); }
 .btn-rimuovi-lista:hover  { color: #dc3545; background-color: rgba(220,53,69,0.1); }
 
 /* Bottone aggiunta lista — variante verde */
@@ -923,9 +948,9 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
    BADGE LISTA CORRENTE nel dettaglio
    ============================================= */
 .dettaglio-lista-badge {
-    background-color: rgba(233,69,96,0.12);
+    background-color: rgba(29,184,150,0.12);
     color: var(--accento);
-    border: 1px solid rgba(233,69,96,0.3);
+    border: 1px solid rgba(29,184,150,0.3);
 }
 
 /* =============================================
@@ -938,8 +963,8 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
     align-items: center;
     gap: 6px;
     padding: 5px 12px;
-    background: rgba(233,69,96,0.1);
-    border: 1px solid rgba(233,69,96,0.3);
+    background: rgba(29,184,150,0.1);
+    border: 1px solid rgba(29,184,150,0.3);
     border-radius: 20px;
     color: var(--accento);
     font-size: 0.8rem;
@@ -951,7 +976,7 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
 .modal-btn.in-lista {
     border-color: var(--accento);
     color: var(--accento);
-    background-color: rgba(233,69,96,0.1);
+    background-color: rgba(29,184,150,0.1);
 }
 
 /* Card nei risultati di ricerca cliccabile */
@@ -961,7 +986,7 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
 }
 .risultati-grid .anime-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 18px rgba(233,69,96,0.2);
+    box-shadow: 0 6px 18px rgba(29,184,150,0.2);
 }
 
 /* =============================================
@@ -1010,8 +1035,8 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
     justify-content: center;
     line-height: 1;
 }
-.icona-btn:hover { border-color: var(--accento); background-color: rgba(233,69,96,0.08); transform: scale(1.1); }
-.icona-btn.selezionata { border-color: var(--accento); background-color: rgba(233,69,96,0.15); }
+.icona-btn:hover { border-color: var(--accento); background-color: rgba(29,184,150,0.08); transform: scale(1.1); }
+.icona-btn.selezionata { border-color: var(--accento); background-color: rgba(29,184,150,0.15); }
 
 .btn-lista-salva {
     width: 100%;
@@ -1269,9 +1294,9 @@ body.lingua-en h2.titolo-en   { display: -webkit-box !important; }
 .carosello-genere-chip {
     font-size: 0.62rem;
     padding: 2px 6px;
-    background: rgba(233,69,96,0.25);
+    background: rgba(29,184,150,0.25);
     border-radius: 10px;
-    color: #ff8096;
+    color: #5ee7c8;
 }
 
 .carosello-btn-aggiungi {
